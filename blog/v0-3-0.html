@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MyDouyin - v0.3.0 更新解读：六大分类、双端设置中心与播放稳定性</title>
+<meta name="description" content="MyDouyin v0.3.0 更新解读：十种模式归入六大分类，桌面 7 分类设置中心与 TV 四栏设置、平台显隐，B 站三标签登录、喜马拉雅云历史、番茄 2000 字/分自动阅读，以及直播首帧与弱网播放修复。">
+<meta name="theme-color" content="#f6f6fa">
+<link rel="canonical" href="https://mydouyin.com.cn/blog/v0-3-0.html">
+<link rel="icon" type="image/png" href="../assets/images/douyin-icon.png">
+<link rel="apple-touch-icon" href="../assets/images/douyin-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MyDouyin">
+<meta property="og:title" content="MyDouyin - v0.3.0 更新解读：六大分类、双端设置中心与播放稳定性">
+<meta property="og:description" content="十种模式归入六大分类，双端设置中心重做，以及一批播放与跨端同步修复。">
+<meta property="og:url" content="https://mydouyin.com.cn/blog/v0-3-0.html">
+<meta property="og:image" content="https://mydouyin.com.cn/assets/images/screenshots/hero.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/css/site.css?v=20261210">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "v0.3.0 更新解读：六大分类、双端设置中心与播放稳定性",
+      "description": "MyDouyin v0.3.0 更新解读：十种模式归入六大分类，桌面 7 分类设置中心与 TV 四栏设置、平台显隐，B 站三标签登录、喜马拉雅云历史、番茄 2000 字/分自动阅读，以及直播首帧与弱网播放修复。",
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-09",
+      "inLanguage": "zh-CN",
+      "author": {
+        "@type": "Organization",
+        "name": "MyDouyin"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MyDouyin",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mydouyin.com.cn/assets/images/douyin-icon.png"
+        }
+      },
+      "image": "https://mydouyin.com.cn/assets/images/screenshots/hero.webp",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mydouyin.com.cn/blog/v0-3-0.html"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://mydouyin.com.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "文章",
+          "item": "https://mydouyin.com.cn/blog.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "v0.3.0 更新解读：六大分类、双端设置中心与播放稳定性",
+          "item": "https://mydouyin.com.cn/blog/v0-3-0.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="../index.html" aria-label="MyDouyin 首页">
+      <img src="../assets/images/douyin-icon.png" alt="MyDouyin 应用图标" width="28" height="28" decoding="async">
+      <b>MyDouyin</b>
+      <span class="ver">v0.3.0</span>
+    </a>
+    <button class="menu-btn" type="button" data-menu-btn aria-expanded="false" aria-controls="site-drawer">
+      <span class="bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      菜单
+    </button>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="../index.html">首页</a>
+      <a href="../docs.html">使用教程</a>
+      <a href="../devices.html">设备要求</a>
+      <a href="../faq.html">常见问题</a>
+      <a href="../blog.html" class="on" aria-current="page">文章</a>
+    </nav>
+    <a class="btn primary nav-dl" href="../go/download/">立即下载</a>
+  </div>
+</header>
+
+<div class="drawer" id="site-drawer" data-drawer hidden>
+  <div class="drawer-mask" data-drawer-mask></div>
+  <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="站点导航">
+    <div class="drawer-head">
+      <span>MENU / 导航</span>
+      <button class="drawer-close" type="button" data-drawer-close aria-label="关闭菜单">×</button>
+    </div>
+    <nav class="drawer-links">
+      <a href="../index.html">首页</a>
+      <a href="../docs.html">使用教程</a>
+      <a href="../devices.html">设备要求</a>
+      <a href="../faq.html">常见问题</a>
+      <a href="../blog.html" class="on" aria-current="page">文章</a>
+      <a href="../go/download/">下载</a>
+    </nav>
+    <a class="btn primary drawer-dl" href="../go/download/">前往下载页</a>
+    <p class="drawer-note">mydouyin.com.cn · v0.3.0</p>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <div class="page-head">
+      <p class="crumb"><a href="../index.html">首页</a><i>/</i><a href="../blog.html">文章</a><i>/</i><span>v0.3.0 更新解读</span></p>
+      <p class="kicker"><span class="dot" aria-hidden="true"></span>2026-12-09 · 版本解读</p>
+      <h1>v0.3.0 更新解读：六大分类、双端设置中心与播放稳定性</h1>
+      <p class="lede">十种模式第一次按内容形态分组，桌面端与 Android TV 的设置各自重做；同时修掉了一批高频问题：抖音连环验证、直播首帧慢、弱网重开死循环。下面按更新说明逐条拆开。</p>
+      <p class="meta"><span>版本 v0.3.0</span><span>发布于 2026-12-09</span><span>对应更新说明 0.3.0</span></p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="article">
+
+      <p class="lead">这次更新不是新增平台，而是把已有的十个模式重新组织，并把设置、登录、跨端同步这些「用起来才知道麻烦」的地方补齐。</p>
+
+      <h2 id="groups">一、十种模式归入六大分类</h2>
+      <p>模式还是那十个，但切换面板按内容形态重新分成了六组，组内可以秒切。这个改动对快捷键没有影响，<kbd>⌘1</kbd>–<kbd>⌘9</kbd> 与 <kbd>⌘⇧0</kbd> 仍然按原来的顺序对应十个模式。</p>
+      <div class="tbl-wrap">
+        <table>
+          <caption class="sr-only">六大分类与对应模式</caption>
+          <thead><tr><th>分类</th><th>包含模式</th><th>典型用法</th></tr></thead>
+          <tbody>
+            <tr><td><b>短视频</b></td><td>抖音 / TikTok</td><td>刷推荐流、看直播、评论互动</td></tr>
+            <tr><td><b>短剧</b></td><td>红果短剧</td><td>追真人剧与漫剧、连播续看</td></tr>
+            <tr><td><b>长视频</b></td><td>哔哩哔哩 / YouTube</td><td>看番剧、长视频、字幕与章节</td></tr>
+            <tr><td><b>影视</b></td><td>人人视频 / TVBox 影视</td><td>美剧韩剧电影、自建订阅与网盘</td></tr>
+            <tr><td><b>直播</b></td><td>聚合直播</td><td>四平台多屏同播、实时弹幕</td></tr>
+            <tr><td><b>听书阅读</b></td><td>番茄小说 / 喜马拉雅</td><td>看小说、听书与播客</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>分组本身不改变应用行为，但让「我现在到底在看哪一类内容」变得清楚：以前要记住十种模式各自的位置，现在先选分类再选平台。</p>
+
+      <h2 id="settings">二、双端设置中心重做</h2>
+      <p>桌面端「设置」拆成 7 大类侧栏，并新增「各模式专属」面板：播放、字幕与弹幕、网络代理、各平台账号等不再混在同一页里。Android TV 端整理为四个标签：<b>通用与播放</b>、<b>弹幕与字幕</b>、<b>平台管理</b>、<b>平台与账号</b>。</p>
+      <p>TV 端这次还支持按需隐藏不常用平台，并可开启「新增平台默认隐藏」。对只用电视看直播或看小说的用户来说，十模式面板不会再塞满一屏。</p>
+
+      <h2 id="sync">三、跨端进度与登录补齐</h2>
+      <h3>B 站：网页登录与 Cookie 登录</h3>
+      <p>登录弹窗变成三个标签：扫码、网页登录、Cookie 登录。Cookie 导入兼容请求头、Cookie-Editor JSON、Netscape <code>cookies.txt</code> 与键值对，校验账号接口通过后写入多账号库，方便国际版与多账号用户。</p>
+      <h3>喜马拉雅：云端历史与跨端续播</h3>
+      <p>收听历史改为读取官方多端共用的云端同步库，桌面端与 TV 开播时会比对云端与本地时间戳，取较新的进度继续播放；侧栏补充了「我的」与「历史」入口。</p>
+      <h3>番茄小说：云进度自动推进</h3>
+      <p>默认开启云端进度对齐：手机端更新章节后，书架卡片与阅读器会跟着推进。这次还修了一个反向问题——打开旧章节或退出时可能把旧进度回写覆盖手机的新进度。自动阅读速度上限从 300 字/分提到 <b>2000 字/分</b>，并新增「慢 100 / 中 200 / 快 450 / 极速 900」四档预设。</p>
+
+      <h2 id="hongguo">四、红果：相关作品与原著改编内嵌</h2>
+      <p>详情页新增「相关作品」区块；播放页的「简介」标签底部直接嵌入番茄原著跳转卡片与同原著的改编清单，标注真人短剧 / 漫剧、集数、主演与热度，点击即可切剧。清屏状态下弹幕不再被硬隐藏，仍由底栏「弹」开关单独控制。</p>
+
+      <h2 id="playback">五、播放稳定性</h2>
+      <ul>
+        <li><b>抖音连环验证弹窗</b>：修掉触发验证码时列表每帧重拉导致的弹窗风暴，并严格校验探测载荷，避免 HTTP 200 但未通过挑战的「假放行」。</li>
+        <li><b>macOS 直播首帧</b>：刷到带新鲜流地址的直播卡片时跳过同步进房阻塞；直播代理启用 <code>fragStartBack</code> 复用 CDN 的 GOP 突发缓冲。</li>
+        <li><b>弱网稳定性</b>：50–150 KB/s 环境下，上游仍有字节推进时不再误触发 10 秒重开；B 站高码率索引超时会自动降一档清晰度重试。</li>
+      </ul>
+
+      <h2 id="windows">六、Windows 安全与窗口细节</h2>
+      <p>TikTok 登录 Cookie 改用系统 DPAPI 加密存储（<code>cookies.dpapi</code>），启动时自动校验并清理旧版明文 <code>cookies.json</code>，退出登录会同步清空磁盘与 WebView Cookie。窗口右上角三键命中框收紧到 <code>36×28 DIP</code> 的胶囊区域，非最大化窗口在顶边与右边缘仍能正常拖拽缩放。</p>
+
+      <h2 id="android">七、Android 与客厅伙伴</h2>
+      <p>手机端开启透明状态栏沉浸式全屏，竖屏短剧自动等比填充、消除顶部黑带；TV 的在线更新改走 <code>PackageInstaller.Session</code> 流式写入，修复部分电视盒「解析安装包异常」；桌面客厅伴侣默认固定 TCP <code>43220</code> 端口，可用 <code>MYDOUYIN_COMPANION_PORT</code> 覆盖，重启后端口不变。</p>
+
+      <h2 id="upgrade">怎么升级</h2>
+      <p>已经安装的用户不需要重新下载安装包：应用会在后台检查更新源，窗口右上角出现更新胶囊后点击即可下载签名增量包并重启完成升级。首次安装或换机，到<a href="../go/download/">下载页</a>按系统与芯片取对应文件。</p>
+
+      <div class="note"><b>说明：</b>本文条目整理自项目 0.3.0 更新说明，原条目中的社区贡献者与 issue 编号未逐一列出；版本号、文件名与参数以更新说明和实际安装包为准。</div>
+
+      <div class="rel">
+        <h3>相关文章</h3>
+        <a href="hongguo.html">红果短剧电脑版实现</a>
+        <a href="native-runtime.html">原生客户端省在哪</a>
+        <a href="proxy.html">代理隔离与 Clash 分流</a>
+        <a href="../docs.html">使用教程</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="cta-band reveal">
+      <h2>想直接看这一版</h2>
+      <p>v0.3.0 已发布，macOS 与 Windows 可直接安装；Linux 与 Android TV 为实验性适配。</p>
+      <div class="cta">
+        <a class="btn primary" href="../go/download/">下载 v0.3.0</a>
+        <a class="btn" href="../docs.html">安装教程</a>
+        <a class="btn ghost" href="../blog.html">全部文章</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="../index.html">
+          <img src="../assets/images/douyin-icon.png" alt="MyDouyin 应用图标" width="28" height="28" decoding="async">
+          <b>MyDouyin</b>
+        </a>
+        <p>用 Go 与 MyGo 构建的开源原生桌面客户端，把十个视频、直播、小说与有声书平台收进同一个窗口。</p>
+        <div class="mono">mydouyin.com.cn · Apache-2.0</div>
+      </div>
+      <div class="foot-col">
+        <h4>产品</h4>
+        <a href="../index.html#modes">十种模式</a>
+        <a href="../docs.html">使用教程</a>
+        <a href="../devices.html">设备要求</a>
+        <a href="../faq.html">常见问题</a>
+      </div>
+      <div class="foot-col">
+        <h4>支持</h4>
+        <a href="../faq.html">常见问题</a>
+        <a href="../docs.html">安装教程</a>
+        <a href="mailto:contact@mydouyin.com.cn">联系邮箱</a>
+      </div>
+      <div class="foot-col">
+        <h4>条款</h4>
+        <a href="../privacy.html">隐私政策</a>
+        <a href="../terms.html">使用条款</a>
+        <a href="../faq.html#data">数据存放位置</a>
+      </div>
+    </div>
+    <p class="disclaim">
+      <b>声明：</b>MyDouyin 是个人开源项目，与抖音、红果短剧、番茄小说、TikTok、字节跳动、哔哩哔哩、YouTube / Google、人人视频、虎牙直播、斗鱼直播及喜马拉雅均无任何官方关联。软件不附带、不提供任何影片、网盘、直播源、书籍或音频内容；MyTV 的全部片源来自用户自行添加的订阅与服务器，MyFanqie 仅直读免费章节、不绕过任何付费鉴权。请仅使用个人账号合理浏览，并遵守对应平台的服务条款。本站仅提供软件介绍与下载入口，不存放任何安装包文件。© <span data-year>2026</span> mydouyin.com.cn
+    </p>
+  </div>
+</footer>
+
+<div class="fab-stack">
+  <button class="fab to-top" type="button" data-to-top aria-label="回到顶部">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg>
+  </button>
+  <a class="fab fab-report" href="../report.html" aria-label="投诉与版权" title="投诉与版权">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+  </a>
+</div>
+
+<script src="../assets/js/site.js?v=20261210" defer></script>
+</body>
+</html>

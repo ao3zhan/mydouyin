@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MyDouyin - 红果短剧电脑版：为什么不用安卓模拟器也能播</title>
+<meta name="description" content="红果短剧电脑版的实现说明：匿名解析、流式 CENC 解密、首轮 512 KiB 探测 moov、HEVC 硬解、HEIC 封面纯 Go 解码，以及双星引力场与本地追剧。">
+<meta name="theme-color" content="#f6f6fa">
+<link rel="canonical" href="https://mydouyin.com.cn/blog/hongguo.html">
+<link rel="icon" type="image/png" href="../assets/images/douyin-icon.png">
+<link rel="apple-touch-icon" href="../assets/images/douyin-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MyDouyin">
+<meta property="og:title" content="MyDouyin - 红果短剧电脑版：为什么不用安卓模拟器也能播">
+<meta property="og:description" content="流式 CENC 解密、512 KiB 首轮探测、HEVC 硬解与 HEIC 封面解码，红果电脑版的播放链路拆解。">
+<meta property="og:url" content="https://mydouyin.com.cn/blog/hongguo.html">
+<meta property="og:image" content="https://mydouyin.com.cn/assets/images/screenshots/hongguo-orbit.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/css/site.css?v=20261210">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "红果短剧电脑版：为什么不用安卓模拟器也能播",
+      "description": "红果短剧电脑版的实现说明：匿名解析、流式 CENC 解密、首轮 512 KiB 探测 moov、HEVC 硬解、HEIC 封面纯 Go 解码，以及双星引力场与本地追剧。",
+      "datePublished": "2026-12-06",
+      "dateModified": "2026-12-06",
+      "inLanguage": "zh-CN",
+      "author": {
+        "@type": "Organization",
+        "name": "MyDouyin"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MyDouyin",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mydouyin.com.cn/assets/images/douyin-icon.png"
+        }
+      },
+      "image": "https://mydouyin.com.cn/assets/images/screenshots/hongguo-orbit.webp",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mydouyin.com.cn/blog/hongguo.html"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://mydouyin.com.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "文章",
+          "item": "https://mydouyin.com.cn/blog.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "红果短剧电脑版：为什么不用安卓模拟器也能播",
+          "item": "https://mydouyin.com.cn/blog/hongguo.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="../index.html" aria-label="MyDouyin 首页">
+      <img src="../assets/images/douyin-icon.png" alt="MyDouyin 应用图标" width="28" height="28" decoding="async">
+      <b>MyDouyin</b>
+      <span class="ver">v0.3.0</span>
+    </a>
+    <button class="menu-btn" type="button" data-menu-btn aria-expanded="false" aria-controls="site-drawer">
+      <span class="bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      菜单
+    </button>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="../index.html">首页</a>
+      <a href="../docs.html">使用教程</a>
+      <a href="../devices.html">设备要求</a>
+      <a href="../faq.html">常见问题</a>
+      <a href="../blog.html" class="on" aria-current="page">文章</a>
+    </nav>
+    <a class="btn primary nav-dl" href="../go/download/">立即下载</a>
+  </div>
+</header>
+
+<div class="drawer" id="site-drawer" data-drawer hidden>
+  <div class="drawer-mask" data-drawer-mask></div>
+  <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="站点导航">
+    <div class="drawer-head">
+      <span>MENU / 导航</span>
+      <button class="drawer-close" type="button" data-drawer-close aria-label="关闭菜单">×</button>
+    </div>
+    <nav class="drawer-links">
+      <a href="../index.html">首页</a>
+      <a href="../docs.html">使用教程</a>
+      <a href="../devices.html">设备要求</a>
+      <a href="../faq.html">常见问题</a>
+      <a href="../blog.html" class="on" aria-current="page">文章</a>
+      <a href="../go/download/">下载</a>
+    </nav>
+    <a class="btn primary drawer-dl" href="../go/download/">前往下载页</a>
+    <p class="drawer-note">mydouyin.com.cn · v0.3.0</p>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <div class="page-head">
+      <p class="crumb"><a href="../index.html">首页</a><i>/</i><a href="../blog.html">文章</a><i>/</i><span>红果短剧电脑版</span></p>
+      <p class="kicker"><span class="dot" aria-hidden="true"></span>2026-12-06 · 实现说明</p>
+      <h1>红果短剧电脑版：为什么不用安卓模拟器也能播</h1>
+      <p class="lede">红果短剧只有手机端，桌面浏览器也没有完整网页版，常见做法是装安卓模拟器。MyHongguo 走的是另一条路：在应用内直接解析、解密并交给系统硬解。本文把播放链路和几个容易误解的点写清楚。</p>
+      <p class="meta"><span>适用版本 v0.3.0</span><span>模式快捷键 ⌘2 / Ctrl+2</span><span>实现说明</span></p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="article">
+
+      <p class="lead">一句话概括：红果的短剧是 HEVC 编码、带 CENC 加密的流，桌面端只要能把「拉流 → 解密 → 硬解」这条链在本地跑通，就不需要安卓运行时。</p>
+
+      <figure>
+        <img src="../assets/images/screenshots/hongguo-orbit.webp" srcset="../assets/images/screenshots/hongguo-orbit-960.webp 960w, ../assets/images/screenshots/hongguo-orbit.webp 1480w" sizes="(max-width: 880px) calc(100vw - 44px), 880px" width="1480" height="977" alt="MyHongguo 红果短剧双星引力场首页，左侧真人剧、右侧漫剧，中央搜索栏" loading="lazy" decoding="async">
+        <figcaption>红果模式首页「双星引力场」：左翼真人剧暖红光，右翼漫剧靛紫光，中间是搜索。</figcaption>
+      </figure>
+
+      <h2 id="why">为什么模拟器不是唯一解</h2>
+      <p>安卓模拟器要跑完整的安卓系统、应用框架和图形栈，为了看一部竖屏短剧付出的是几个 GB 的内存与持续的风扇声。红果在桌面端真正需要的只有三件事：</p>
+      <ul>
+        <li>能匿名拿到剧集与播放地址；</li>
+        <li>能解开 CENC 加密的媒体分片；</li>
+        <li>能把 HEVC 码流交给系统硬件解码器。</li>
+      </ul>
+      <p>这三件事都能在原生进程里完成，所以 MyHongguo 没有引入虚拟机，也没有引入 Chromium。它是 MyDouyin 的一个模式，按 <kbd>⌘2</kbd>（Windows 为 <kbd>Ctrl+2</kbd>）进入，全程免登录匿名运行。</p>
+
+      <h2 id="pipeline">播放链路：从探测到起播</h2>
+      <p>红果的流是分片 MP4（ISO-BMFF），音视频内容用 AES-128-CTR 加密，密钥随播放地址一起下发。应用内置纯 Go 的流式 CENC 解密，在本地回环代理里边拉边解，解密后的数据直接交给系统播放器，不落盘。</p>
+      <div class="kv">
+        <div><b>首轮探测</b><span>512 KiB 单次拉取，目标是一次覆盖 <code>moov</code> 盒与开篇关键帧</span></div>
+        <div><b>实测 moov</b><span>约 252 KiB，因此 512 KiB 的探测窗口留出了余量</span></div>
+        <div><b>下一集预热</b><span>播放进度到 75% 时预解析并预热下一集，播完直接连播</span></div>
+        <div><b>解码</b><span>macOS 走 AVFoundation，Windows 走 Media Foundation，均为硬件解码</span></div>
+      </div>
+      <p>这样做的直接收益是「点开就能播」：首轮探测把解析和起播所需的数据一次拿齐，不用等播放器自己一段段试探；下一集预热则把切集时的解析等待提前消化掉。</p>
+
+      <h2 id="covers">封面与列表：HEIC 也要能解</h2>
+      <p>红果的封面是签名过的 HEIC 图片。macOS 通过系统 ImageIO 解码；Windows 没有系统级 HEIC 支持时，应用内置纯 Go 的 <code>h265/heic</code> 解码器，把封面转成紧凑的 JPEG 缓存，按显示尺寸缩放后再交给 GPU。这也是为什么 Windows 端不需要额外装 HEIC 扩展。</p>
+
+      <h2 id="orbit">首页为什么是「双星」</h2>
+      <p>红果的内容分真人剧与漫剧两条线，首页因此做成左右双翼：围绕 3:4 竖版海报铺开，左翼是真人剧的暖红氛围光，右翼是漫剧的靛紫氛围光，中央是搜索框。视图可以在「双星 / 真人剧 / 漫剧 / 追剧」之间切换，点击翼头可以聚焦单个频道。</p>
+      <p>侧边导航覆盖引力场、发现、榜单、分类、上新、追剧；榜单分剧集榜与演员榜，分类支持多维筛选，搜索可以按真人剧、漫剧、AI 剧、影视剧过滤并直达演员主页。</p>
+
+      <h2 id="detail">详情页与本地追剧</h2>
+      <p>详情页展示评分、热度、状态标签、主演、简介、多季切换、分组选集、剧评与楼中楼回复。应用内置近期 16 部剧集的 5 分钟内存缓存，选集加载后会在后台预解析并预热目标集，所以「开始播放」基本不需要等。</p>
+      <p>「我的追剧」与「最近观看」只存在本机：每 2 秒后台落盘一次断点，退出再进来可以一键续播。换电脑不会自动同步，需要手动迁移配置目录，具体位置见<a href="../faq.html#data">常见问题 · 数据存放位置</a>。</p>
+
+      <h2 id="issues">三个常见坑</h2>
+      <details>
+        <summary>Windows 播放报 0xc00d36b4 或 0xc00db3b3</summary>
+        <div class="body">
+          <p>红果只有 HEVC(H.265) 视频，系统缺少微软 HEVC 解码器时会报这两个错误。播放时点「一键安装」会装上微软免费的 HEVC 扩展，不经过微软商店；如果之前装过付费版导致 <code>0xc00db3b3</code>，点「一键修复」换回免费版。</p>
+        </div>
+      </details>
+      <details>
+        <summary>提示地区限制、加载不出来或频繁风控</summary>
+        <div class="body">
+          <p>到「设置 → 红果短剧 (MyHongguo)」确认「绕过系统代理直连」是开启状态（默认开启）；如果匿名设备被限流，点「重置匿名设备」重新生成匿名身份。进阶用户可以在同一分区填写自定义的远端签名服务地址与 Token。</p>
+        </div>
+      </details>
+      <details>
+        <summary>弹幕、评论与剧评在哪里</summary>
+        <div class="body">
+          <p>播放页右侧抽屉集成选集、本集评论、剧评与弹幕列表；点击弹幕可以跳到对应时间点。画面上的实时弹幕会自动避让，清屏时由底栏「弹」开关单独控制显隐。</p>
+        </div>
+      </details>
+
+      <h2 id="boundary">边界</h2>
+      <p>MyHongguo 只处理红果公开的免费短剧内容，不涉及账号体系，也不提供任何下载到本地或二次分发的功能。片源与账号行为仍受平台规则约束；接口变化可能导致某段时间不可用，这属于这类客户端的正常风险。</p>
+
+      <div class="note"><b>说明：</b>文中参数（512 KiB 探测、252 KiB moov、75% 预热、16 部缓存、2 秒落盘）来自项目 README 与实测记录，具体行为以当前版本为准。</div>
+
+      <div class="rel">
+        <h3>相关文章</h3>
+        <a href="v0-3-0.html">v0.3.0 更新解读</a>
+        <a href="native-runtime.html">原生客户端省在哪</a>
+        <a href="../docs.html">使用教程</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="cta-band reveal">
+      <h2>在电脑上试试红果模式</h2>
+      <p>安装后按 ⌘2 / Ctrl+2 进入，免登录即可浏览与播放公开短剧。Windows 首次播放 HEVC 时按提示装一次扩展即可。</p>
+      <div class="cta">
+        <a class="btn primary" href="../go/download/">下载 MyDouyin</a>
+        <a class="btn" href="../docs.html#install">安装教程</a>
+        <a class="btn ghost" href="../faq.html#content">红果常见问题</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="../index.html">
+          <img src="../assets/images/douyin-icon.png" alt="MyDouyin 应用图标" width="28" height="28" decoding="async">
+          <b>MyDouyin</b>
+        </a>
+        <p>用 Go 与 MyGo 构建的开源原生桌面客户端，把十个视频、直播、小说与有声书平台收进同一个窗口。</p>
+        <div class="mono">mydouyin.com.cn · Apache-2.0</div>
+      </div>
+      <div class="foot-col">
+        <h4>产品</h4>
+        <a href="../index.html#modes">十种模式</a>
+        <a href="../docs.html">使用教程</a>
+        <a href="../devices.html">设备要求</a>
+        <a href="../faq.html">常见问题</a>
+      </div>
+      <div class="foot-col">
+        <h4>支持</h4>
+        <a href="../faq.html">常见问题</a>
+        <a href="../docs.html">安装教程</a>
+        <a href="mailto:contact@mydouyin.com.cn">联系邮箱</a>
+      </div>
+      <div class="foot-col">
+        <h4>条款</h4>
+        <a href="../privacy.html">隐私政策</a>
+        <a href="../terms.html">使用条款</a>
+        <a href="../faq.html#data">数据存放位置</a>
+      </div>
+    </div>
+    <p class="disclaim">
+      <b>声明：</b>MyDouyin 是个人开源项目，与抖音、红果短剧、番茄小说、TikTok、字节跳动、哔哩哔哩、YouTube / Google、人人视频、虎牙直播、斗鱼直播及喜马拉雅均无任何官方关联。软件不附带、不提供任何影片、网盘、直播源、书籍或音频内容；MyTV 的全部片源来自用户自行添加的订阅与服务器，MyFanqie 仅直读免费章节、不绕过任何付费鉴权。请仅使用个人账号合理浏览，并遵守对应平台的服务条款。本站仅提供软件介绍与下载入口，不存放任何安装包文件。© <span data-year>2026</span> mydouyin.com.cn
+    </p>
+  </div>
+</footer>
+
+<div class="fab-stack">
+  <button class="fab to-top" type="button" data-to-top aria-label="回到顶部">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg>
+  </button>
+  <a class="fab fab-report" href="../report.html" aria-label="投诉与版权" title="投诉与版权">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+  </a>
+</div>
+
+<script src="../assets/js/site.js?v=20261210" defer></script>
+</body>
+</html>

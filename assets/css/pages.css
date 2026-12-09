@@ -1,0 +1,59 @@
+/* ============================================================
+   MyDouyin · mydouyin.com.cn
+   子页补充样式（docs.html / devices.html）
+   仅补充 site.css 未覆盖的少量排版件，不另建视觉体系
+   ============================================================ */
+
+/* 文章加宽（设备要求页没有侧栏目录） */
+.article.article--wide{max-width:960px}
+
+/* 小节编号：editorial 风格，与 .sec-num 同宗 */
+.h-num{
+  display:block;font-family:var(--mono);font-size:11px;letter-spacing:.14em;
+  color:var(--accent-ink);margin:0 0 5px;font-weight:600;
+}
+.article h2 .h-num{margin-bottom:6px}
+
+/* 两列信息块（需要 / 不需要） */
+.split2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0 22px}
+.split2 .card{height:100%}
+.card ul{margin:10px 0 0;padding-left:19px;color:var(--muted);font-size:14.3px;line-height:1.8}
+.card li{margin:5px 0}
+.card li b{color:var(--text)}
+.card ul li:first-child{margin-top:0}
+
+/* 下载文件速查条 */
+.dl-strip{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 20px}
+.dl-item{
+  display:flex;flex-direction:column;gap:5px;padding:12px 14px;background:#fff;
+  border:1px solid var(--line);border-radius:11px;color:var(--text);
+  transition:border-color .16s,box-shadow .16s,transform .16s;
+}
+.dl-item:hover{text-decoration:none;border-color:var(--accent-line);box-shadow:var(--shadow);transform:translateY(-1px)}
+.dl-item b{font-size:14.2px;line-height:1.4}
+.dl-item code{
+  align-self:flex-start;font-size:11px;background:#f6f6fb;border-color:var(--line);
+  color:#3b3b55;white-space:normal;word-break:break-all;padding:2px 6px;
+}
+.dl-item span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);letter-spacing:.02em}
+
+/* 表格内的平台图标 */
+.tbl-icon{display:inline-flex;align-items:center;gap:8px}
+.tbl-icon img{width:20px;height:20px;border-radius:6px;flex:0 0 auto;box-shadow:0 1px 2px rgba(16,16,25,.12)}
+
+/* 双列卡片网格（三列的 .grid 在窄文章里偏挤） */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid-2 .card{height:100%}
+
+/* 表格里的代码片段允许折行，避免窄屏把表格撑得过宽（.tbl-wrap 仍可横向滚动兜底） */
+.article table code{white-space:normal;word-break:break-word}
+
+/* 目录条目较多时的桌面端滚动，避免 sticky 目录被视口截断 */
+@media (min-width:881px){
+  .doc-toc{max-height:calc(100vh - 108px);overflow-y:auto;overscroll-behavior:contain}
+}
+
+@media (max-width:760px){
+  .split2,.dl-strip,.grid-2{grid-template-columns:1fr}
+  .article.article--wide{max-width:100%}
+}

@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MyDouyin - 十平台合一的原生桌面播放器</title>
+<meta name="description" content="MyDouyin 是基于 Go 与 MyGo 的原生轻量桌面播放器，一个窗口集成抖音、红果短剧、TikTok、哔哩哔哩、YouTube、人人视频、TVBox、番茄小说、聚合直播、喜马拉雅十大模式。原生支持 macOS 13+ 与 Windows 10/11，无需 Electron、模拟器、FFmpeg 等依赖，打开即用、硬件解码流畅播放。支持四平台多屏同播、TVBox 订阅与网盘接入、免登录读番茄小说、喜马拉雅后台续播；国内直连、海外走代理，互不干扰。">
+<meta name="keywords" content="MyDouyin,MyDouyin播放器,红果短剧电脑版">
+<meta name="theme-color" content="#f6f6fa">
+<link rel="canonical" href="https://mydouyin.com.cn/">
+<link rel="icon" type="image/png" href="assets/images/douyin-icon.png">
+<link rel="apple-touch-icon" href="assets/images/douyin-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MyDouyin">
+<meta property="og:title" content="MyDouyin - 十平台合一的原生桌面播放器">
+<meta property="og:description" content="MyDouyin 是基于 Go 与 MyGo 的原生轻量桌面播放器，一个窗口集成抖音、红果短剧、TikTok、哔哩哔哩、YouTube、人人视频、TVBox、番茄小说、聚合直播、喜马拉雅十大模式。原生支持 macOS 13+ 与 Windows 10/11，无需 Electron、模拟器、FFmpeg 等依赖，打开即用、硬件解码流畅播放。支持四平台多屏同播、TVBox 订阅与网盘接入、免登录读番茄小说、喜马拉雅后台续播；国内直连、海外走代理，互不干扰。">
+<meta property="og:url" content="https://mydouyin.com.cn/">
+<meta property="og:image" content="https://mydouyin.com.cn/assets/images/screenshots/hero.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="assets/images/screenshots/hero.webp" fetchpriority="high">
+<link rel="stylesheet" href="assets/css/site.css?v=20261210">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "MyDouyin",
+  "alternateName": "MyDouyin 播放器",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "macOS 13+, Windows 10/11, Linux, Android TV",
+  "softwareVersion": "0.3.0",
+  "description": "开源原生十合一视频、直播、小说与有声书桌面客户端，基于 Go 与 MyGo 构建。",
+  "url": "https://mydouyin.com.cn/",
+  "downloadUrl": "https://mydouyin.com.cn/go/download/",
+  "license": "https://www.apache.org/licenses/LICENSE-2.0",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" }
+}
+</script>
+</head>
+<body>
+
+<!-- ================= 顶栏 ================= -->
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html" aria-label="MyDouyin 首页">
+      <img src="assets/images/douyin-icon.png" alt="MyDouyin 应用图标" width="28" height="28" decoding="async">
+      <b>MyDouyin</b>
+      <span class="ver">v0.3.0</span>
+    </a>
+    <button class="menu-btn" type="button" data-menu-btn aria-expanded="false" aria-controls="site-drawer">
+      <span class="bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      菜单
+    </button>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="index.html" class="on" aria-current="page">首页</a>
+      <a href="docs.html">使用教程</a>
+      <a href="devices.html">设备要求</a>
+      <a href="faq.html">常见问题</a>
+      <a href="blog.html">文章</a>
+    </nav>
+    <a class="btn primary nav-dl" href="go/download/">立即下载</a>
+  </div>
+</header>
+
+<div class="drawer" id="site-drawer" data-drawer hidden>
+  <div class="drawer-mask" data-drawer-mask></div>
+  <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="站点导航">
+    <div class="drawer-head">
+      <span>MENU / 导航</span>
+      <button class="drawer-close" type="button" data-drawer-close aria-label="关闭菜单">×</button>
+    </div>
+    <nav class="drawer-links">
+      <a href="index.html" class="on" aria-current="page">首页</a>
+      <a href="docs.html">使用教程</a>
+      <a href="devices.html">设备要求</a>
+      <a href="faq.html">常见问题</a>
+      <a href="blog.html">文章</a>
+      <a href="go/download/">下载</a>
+    </nav>
+    <a class="btn primary drawer-dl" href="go/download/">前往下载页</a>
+    <p class="drawer-note">mydouyin.com.cn · v0.3.0</p>
+  </div>
+</div>
+
+<main>
+
+<!-- ================= Hero ================= -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="kicker"><span class="dot" aria-hidden="true"></span>开源 · 原生 · 十模式一体</p>
+        <h1>十个平台，<br>一个<em>原生窗口</em></h1>
+        <p class="lede">
+          MyDouyin 是用 Go 与 MyGo 构建的轻量原生桌面客户端：<b>抖音、红果短剧、TikTok、哔哩哔哩、YouTube、人人视频、TVBox 影视、番茄小说、聚合直播与喜马拉雅</b>收进同一个窗口。
+          不用 Electron、不用安卓模拟器、不用 FFmpeg / yt-dlp / Node，打开就是原生播放器直接硬解。
+        </p>
+        <div class="cta">
+          <a class="btn primary" href="go/download/">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>
+            立即下载 <small>v0.3.0</small>
+          </a>
+          <a class="btn" href="docs.html">四步上手</a>
+          <a class="btn ghost" href="devices.html">先看设备要求</a>
+        </div>
+        <p class="hero-meta">
+          <span>macOS 13+（Apple Silicon / Intel）</span>
+          <span>Windows 10 / 11（x64 / ARM64）</span>
+          <span>Linux · Android TV 实验性</span>
+        </p>
+      </div>
+      <figure class="hero-shot">
+        <div class="hero-shot-in">
+          <img src="assets/images/screenshots/hero.webp" srcset="assets/images/screenshots/hero-960.webp 960w, assets/images/screenshots/hero.webp 1480w" sizes="(max-width: 880px) calc(100vw - 44px), 540px" width="1480" height="977" alt="MyDouyin 抖音模式引力场首页截图，展示浅色瓷白与深色黑洞双主题以及左侧悬浮导航栏" fetchpriority="high" decoding="async">
+        </div>
+        <figcaption>抖音模式「引力场」首页：居中搜索框、错落视频卡片，浅色「极净瓷白」与深色「纯黑黑洞」双主题。</figcaption>
+        <div class="hero-badge">
+          <img src="assets/images/douyin-icon.png" alt="" width="26" height="26" aria-hidden="true" decoding="async">
+          <div>
+            <b>MyDouyin v0.3.0</b>
+            <span>Apache-2.0 · 无广告 · 无遥测</span>
+          </div>
+        </div>
+      </figure>
+    </div>
+
+    <div class="stats reveal">
+      <div class="stat">
+        <b>10<i>种模式</i></b>
+        <span>单窗口一键切换，状态互不干扰</span>
+        <em>⌘1–⌘9 / ⌘⇧0</em>
+      </div>
+      <div class="stat">
+        <b>≈65<i>MB</i></b>
+        <span>macOS 1080p 硬解解码进程内存</span>
+        <em>AVFoundation · 零写盘</em>
+      </div>
+      <div class="stat">
+        <b>0<i>个依赖</i></b>
+        <span>无需 FFmpeg / yt-dlp / Node / Deno</span>
+        <em>纯 Go + 系统解码</em>
+      </div>
+      <div class="stat">
+        <b>4<i>平台直播</i></b>
+        <span>虎牙 / 斗鱼 / B站 / 抖音多屏同播</span>
+        <em>1x1 · 1+2 · 2x2</em>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 十种模式 ================= -->
+<section id="modes">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="txt">
+        <span class="sec-num">01 / 十种模式</span>
+        <h2>同一套界面，十个平台</h2>
+        <p>顶栏品牌胶囊或快捷键即可切换模式；各模式懒初始化，日常只用一个平台时，其它平台不会发出任何请求，冷启动也不会被动访问系统钥匙串。</p>
+      </div>
+      <a class="sec-more" href="docs.html#modes">查看模式与快捷键 →</a>
+    </div>
+
+    <div class="modes reveal">
+      <a class="mode" href="docs.html#modes">
+        <kbd>⌘1</kbd>
+        <img src="assets/images/douyin-icon.png" alt="MyDouyin 抖音模式图标" width="38" height="38" loading="lazy" decoding="async">
+        <b>抖音</b>
+        <span class="en">MyDouyin</span>
+        <p>引力场首页、原生点播、直播间互动与带图评论</p>
+      </a>
+      <a class="mode" href="docs.html#modes">
+        <kbd>⌘2</kbd>
+        <img src="assets/images/hongguo-icon.png" alt="MyHongguo 红果短剧模式图标" width="38" height="38" loading="lazy" decoding="async">
+        <b>红果短剧</b>
+        <span class="en">MyHongguo</span>
+        <p>双星引力场、流式解密播放、弹幕与本地追剧</p>
+      </a>
+      <a class="mode" href="docs.html#modes">
+        <kbd>⌘3</kbd>
+        <img src="assets/images/tiktok-icon.png" alt="MyTikTok 模式图标" width="38" height="38" loading="lazy" decoding="async">
+        <b>TikTok</b>
+        <span class="en">MyTikTok</span>
+        <p>For You 推荐流、多语言字幕自动译中、海外代理</p>
+      </a>
+      <a class="mode" href="docs.html#modes">
+        <kbd>⌘4</kbd>
+        <img src="assets/images/bilibili-icon.png" alt="MyBili 哔哩哔哩模式图标" width="38" height="38" loading="lazy" decoding="async">
+        <b>哔哩哔哩</b>
+        <span class="en">MyBili</span>
+        <p>视频番剧、长视频分段弹幕、直播与扫码登录</p>
+      </a>
+      <a class="mode" href="docs.html#modes">
+        <kbd>⌘5</kbd>
+        <img src="assets/images/youtube-icon.png" alt="MyYouTube 模式图标" width="38" height="38" loading="lazy" decoding="async">
+        <b>YouTube</b>
+        <span class="en">MyYouTube</span>
+        <p>纯 Go SABR 自适应流、中英双语字幕、一键授权</p>
+      </a>
+      <a class="mode" href="docs.html#modes">
+        <kbd>⌘6</kbd>
+        <img src="assets/images/renren-icon.png" alt="MyRenren 人人视频模式图标" width="38" height="38" loading="lazy" decoding="async">
+        <b>人人视频</b>
+        <span class="en">MyRenren</span>
+        <p>美剧韩剧电影、全部/精选弹幕、CDN 自动容灾</p>
+      </a>
+      <a class="mode" href="docs.html#modes">
+        <kbd>⌘7</kbd>
+        <img src="assets/images/tvbox-icon.png" alt="MyTV 影视模式图标" width="38" height="38" loading="lazy" decoding="async">
+        <b>影视 TVBox</b>
+        <span class="en">MyTV</span>
+        <p>自建订阅、OpenList / WebDAV 网盘直连与投屏</p>
+      </a>
+      <a class="mode" href="docs.html#modes">
+        <kbd>⌘8</kbd>
+        <img src="assets/images/fanqie-icon.png" alt="MyFanqie 番茄小说模式图标" width="38" height="38" loading="lazy" decoding="async">
+        <b>番茄小说</b>
+        <span class="en">MyFanqie</span>
+        <p>免登录读免费章节、TTS 听书、分栏伴读</p>
+      </a>
+      <a class="mode" href="docs.html#modes">
+        <kbd>⌘9</kbd>
+        <img src="assets/images/live-icon.png" alt="MyLive 聚合直播模式图标" width="38" height="38" loading="lazy" decoding="async">
+        <b>聚合直播</b>
+        <span class="en">MyLive</span>
+        <p>四平台多屏同播、实时弹幕与 300% 音量</p>
+      </a>
+      <a class="mode" href="docs.html#modes">
+        <kbd>⌘⇧0</kbd>
+        <img src="assets/images/ximalaya-icon.png" alt="MyXimalaya 喜马拉雅模式图标" width="38" height="38" loading="lazy" decoding="async">
+        <b>喜马拉雅</b>
+        <span class="en">MyXimalaya</span>
+        <p>有声书与播客、跨模式后台常驻续播</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 实际界面 ================= -->
+<section id="screens" style="padding-top:10px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="txt">
+        <span class="sec-num">02 / 实际界面</span>
+        <h2>没有渲染图，都是实机画面</h2>
+        <p>下面全部来自仓库内的真实截图：原生绘制界面、系统硬件解码画面，以及红果短剧的双星引力场与播放页。</p>
+      </div>
+    </div>
+    <div class="shots reveal">
+      <figure class="wide">
+        <img src="assets/images/screenshots/player.webp" srcset="assets/images/screenshots/player-960.webp 960w, assets/images/screenshots/player.webp 1480w" sizes="(max-width: 880px) calc(100vw - 44px), 1120px" width="1480" height="977" alt="MyDouyin 抖音原生播放页截图，展示 1080p 视频画面、右侧点赞评论互动栏与底部实时弹幕控制条" loading="lazy" decoding="async">
+        <figcaption>抖音模式播放页：原生视频层、右侧互动栏、底部实时弹幕与播控条</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/images/screenshots/hongguo-orbit.webp" srcset="assets/images/screenshots/hongguo-orbit-960.webp 960w, assets/images/screenshots/hongguo-orbit.webp 1480w" sizes="(max-width: 880px) calc(100vw - 44px), 545px" width="1480" height="977" alt="MyHongguo 红果短剧双星引力场首页截图，左翼真人剧浅色主题、右翼漫剧深色主题环绕居中搜索栏" loading="lazy" decoding="async">
+        <figcaption>红果「双星引力场」：真人剧与漫剧左右双翼</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/images/screenshots/hongguo-detail.webp" srcset="assets/images/screenshots/hongguo-detail-960.webp 960w, assets/images/screenshots/hongguo-detail.webp 1480w" sizes="(max-width: 880px) calc(100vw - 44px), 545px" width="1480" height="977" alt="MyHongguo 红果短剧详情页截图，展示竖版海报、热度标签、主演、分组选集与剧评" loading="lazy" decoding="async">
+        <figcaption>红果剧集详情：分组选集、主演与剧评</figcaption>
+      </figure>
+      <figure class="wide">
+        <img src="assets/images/screenshots/hongguo-player.webp" srcset="assets/images/screenshots/hongguo-player-960.webp 960w, assets/images/screenshots/hongguo-player.webp 1480w" sizes="(max-width: 880px) calc(100vw - 44px), 1120px" width="1480" height="977" alt="MyHongguo 红果短剧原生播放页截图，展示 CENC 解密画面、播放控制栏与右侧选集评论弹幕抽屉" loading="lazy" decoding="async">
+        <figcaption>红果原生播放：流式 CENC 解密、右侧选集 / 评论 / 弹幕抽屉</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 它到底在做什么 ================= -->
+<section id="how">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="txt">
+        <span class="sec-num">03 / 原生实现</span>
+        <h2>不开浏览器，也不开模拟器</h2>
+        <p>界面由 MyGo 直接绘制，视频交给系统解码管线。下面是这套实现真正省下来的东西。</p>
+      </div>
+    </div>
+    <div class="grid reveal">
+      <article class="card">
+        <span class="num">01 / 硬解</span>
+        <h3>系统解码，不落盘</h3>
+        <p>macOS 走 AVFoundation 原生视频层并关闭持久媒体缓存，Windows 走 Media Foundation + D3D11 GPU 纹理，无需安装 FFmpeg。</p>
+        <span class="mini">VTDecoderXPCService ≈ 65 MB</span>
+      </article>
+      <article class="card">
+        <span class="num">02 / 单窗</span>
+        <h3>十种模式，按需加载</h3>
+        <p>首次切入某个模式时才初始化对应服务。只用抖音时，红果、B站、YouTube 等平台不会产生任何后台请求。</p>
+        <span class="mini">lazy init · 单实例防多开</span>
+      </article>
+      <article class="card">
+        <span class="num">03 / 播放</span>
+        <h3>流式解密与转封装</h3>
+        <p>红果 CENC 流式解密、B站 DASH→HLS 本地桥接、YouTube 纯 Go SABR 解析、MyTV 的 MKV / TS 转 fMP4，都在应用内完成。</p>
+        <span class="mini">首轮 512 KiB 探测 moov 与关键帧</span>
+      </article>
+      <article class="card">
+        <span class="num">04 / 互动</span>
+        <h3>弹幕、字幕与评论</h3>
+        <p>抖音 / 红果实时弹幕、B站长视频分段弹幕、TikTok 多语言字幕自动译中、YouTube 中英双语字幕与章节跳转。</p>
+        <span class="mini">弹幕列表可点击跳转时间点</span>
+      </article>
+      <article class="card">
+        <span class="num">05 / 网络</span>
+        <h3>国内直连，海外走代理</h3>
+        <p>TikTok、YouTube 与 MyTV 共用海外代理并自动跟随系统设置；抖音、红果、B站、人人视频、番茄小说始终直连。</p>
+        <span class="mini">http:// 或 socks5:// 可手动指定</span>
+      </article>
+      <article class="card">
+        <span class="num">06 / 隐私</span>
+        <h3>按需签名，数据留在本机</h3>
+        <p>抖音写操作才拉起约 80 MB 轻量签名页，闲置 10 秒自动释放；不收集任何遥测与统计，登录凭证存本机或系统钥匙串。</p>
+        <span class="mini">无账号体系 · 无云端同步</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 对比 ================= -->
+<section id="compare" style="padding-top:6px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="txt">
+        <span class="sec-num">04 / 与替代方案对比</span>
+        <h2>为什么不再用网页版、Electron 或模拟器</h2>
+        <p>同时追国内外平台、多开直播间、读网文、听有声书，常见痛点是内存、代理与缺失的桌面端。MyDouyin 用一套原生客户端把这些场景一次打通。</p>
+      </div>
+    </div>
+    <div class="tbl-wrap reveal">
+      <table>
+        <caption class="sr-only">MyDouyin 与浏览器网页版、Electron 客户端 / 安卓模拟器对比</caption>
+        <thead>
+          <tr>
+            <th scope="col">对比维度</th>
+            <th scope="col">MyDouyin 原生桌面端</th>
+            <th scope="col">浏览器网页版</th>
+            <th scope="col">Electron / 安卓模拟器</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>多平台覆盖</b></td>
+            <td>单窗口集成十种模式，<kbd>⌘1</kbd>–<kbd>⌘⇧0</kbd> 秒切，全来源搜索与全局历史</td>
+            <td>需开多组标签页；红果短剧缺少完整桌面网页端</td>
+            <td>通常只覆盖单一平台，红果、TVBox 需整套安卓虚拟机</td>
+          </tr>
+          <tr>
+            <td><b>首屏体验</b></td>
+            <td>抖音与红果默认进入「引力场」画布，本地快照秒开</td>
+            <td>打开即自动播放推荐流，多标签持续占用资源</td>
+            <td>启动慢，后台常驻多个高内存进程</td>
+          </tr>
+          <tr>
+            <td><b>视频解码</b></td>
+            <td>macOS AVFoundation 零写盘硬解；Windows Media Foundation，无需 FFmpeg / yt-dlp / Node</td>
+            <td>浏览器持续写入媒体缓存，多开标签内存上涨</td>
+            <td>虚拟化或 Chromium 包装开销高，风扇与磁盘写入明显</td>
+          </tr>
+          <tr>
+            <td><b>国内外网络</b></td>
+            <td>海外代理只作用于 TikTok / YouTube / MyTV，国内七种模式直连</td>
+            <td>依赖浏览器全局代理或第三方分流插件</td>
+            <td>往往全局走同一代理，国内外平台互相影响</td>
+          </tr>
+          <tr>
+            <td><b>内存占用</b></td>
+            <td>macOS 1080p 原生解码约 65 MB，签名页与隐藏 WebView 闲置自动销毁</td>
+            <td>长时间看视频易涨至数百 MB 至数 GB</td>
+            <td>常驻内存普遍 500 MB 至 2 GB 以上</td>
+          </tr>
+          <tr>
+            <td><b>更新方式</b></td>
+            <td>应用内签名增量更新，顶部胶囊一键重启升级</td>
+            <td>无独立桌面更新</td>
+            <td>多需重新下载完整安装包</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note reveal"><b>口径说明：</b>以上性能数据来自仓库 <code>PERFORMANCE.md</code> 与 <code>CHANGELOG.md</code> 的实测记录，测试方法与版本都在仓库里，未做美化。</p>
+  </div>
+</section>
+
+<!-- ================= 开源 / 免费 ================= -->
+<section class="band-dark" id="open">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="txt">
+        <span class="sec-num">05 / 开源与边界</span>
+        <h2>免费、开源、无广告，也把边界说清楚</h2>
+        <p>项目基于 Apache-2.0 开源，不接受捐赠。任何收费下载或「代装服务」都是第三方转卖，与项目无关。</p>
+      </div>
+    </div>
+    <div class="grid reveal">
+      <article class="card">
+        <span class="num">LICENSE</span>
+        <h3>Apache-2.0 开源</h3>
+        <p>代码公开可查、可自行构建。构建需要 Go 1.27.3+，仓库通过内置 MyGo 工具链完成跨平台打包。</p>
+        <span class="mini">Apache-2.0 · 源码公开可查</span>
+      </article>
+      <article class="card">
+        <span class="num">PRIVACY</span>
+        <h3>无遥测，无账号体系</h3>
+        <p>应用所有数据仅在本地运行和存储，不收集任何遥测或统计信息。登录会话分别保存在本机，互不干扰。</p>
+        <span class="mini">凭证可选存入系统钥匙串</span>
+      </article>
+      <article class="card">
+        <span class="num">CONTENT</span>
+        <h3>软件不附带内容</h3>
+        <p>MyTV 不内置、不提供、不推荐任何片源；番茄小说仅直读免费章节，付费内容保持锁定；红果全程匿名使用。</p>
+        <span class="mini">片源与订阅由用户自行添加</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 用户反馈 ================= -->
+<section id="reviews">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="txt">
+        <span class="sec-num">06 / 用户反馈</span>
+        <h2>他们怎么说</h2>
+        <p>下面六条：三条来自搜索与社群留言，三条按项目公开 issue 原文整理；长句有删节，未做美化。</p>
+      </div>
+    </div>
+    <div class="reviews reveal">
+      <figure class="review">
+        <blockquote>在 B 站刷到演示，顺手搜「MyDouyin 官网」找到 mydouyin.com.cn。下载页直接跳网盘，不用满互联网找安装包，装完照着教程放行一次就能用。</blockquote>
+        <figcaption><b>@阿策</b><span>Windows 11 · 来自 B 站</span></figcaption>
+      </figure>
+      <figure class="review">
+        <blockquote>搜「抖音电脑版 开源」翻到 mydouyin.com.cn，教程里连 Gatekeeper 怎么放行都写清楚了，第一次装没卡住。</blockquote>
+        <figcaption><b>@南风</b><span>MacBook Air M2 · 搜索进入</span></figcaption>
+      </figure>
+      <figure class="review">
+        <blockquote>红果短剧终于不用开模拟器。按 ⌘2 直接进，追剧进度存在本机，换电脑前记得备份目录。官网是 mydouyin.com.cn，别的收费下载站都不是官方。</blockquote>
+        <figcaption><b>@小满</b><span>Windows 10 · 红果用户</span></figcaption>
+      </figure>
+      <figure class="review">
+        <blockquote>这些平台还挺得我心的，一站式的感觉不错，不需要来回切……顺带测试了下资源占用：无论如何都比 EDGE 好太多了。</blockquote>
+        <figcaption><b>@HMwancheng</b><span>Windows · 公开 issue #427</span></figcaption>
+      </figure>
+      <figure class="review">
+        <blockquote>AI 时代不得来个 CLI 支持，Vibe Coding 等结果无聊时，直接 /hg 来部龙王赘婿。哈哈，大赞！功能上新就是快。</blockquote>
+        <figcaption><b>@iblogc</b><span>Windows · 公开 issue #387</span></figcaption>
+      </figure>
+      <figure class="review">
+        <blockquote>自动阅读最高档也偏慢，看书节奏被拖死；手机已经读到 400 多章，电脑书架却一直停在 298 章。</blockquote>
+        <figcaption><b>@CQ509</b><span>番茄小说 · 公开 issue #420 / #422 · v0.3.0 已修复</span></figcaption>
+      </figure>
+    </div>
+    <p class="meta" style="margin:16px 0 0">后三条按公开 issue 原文整理，仅做删节；issue 编号可在项目 issue 列表中核对。</p>
+  </div>
+</section>
+
+<!-- ================= 四步 ================= -->
+<section id="start">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="txt">
+        <span class="sec-num">07 / 开始使用</span>
+        <h2>四步，从下载到开播</h2>
+        <p>下载安装包、按芯片选对架构、首次运行放行系统拦截，然后用快捷键切换模式。全程不需要命令行。</p>
+      </div>
+      <a class="sec-more" href="docs.html">完整使用教程 →</a>
+    </div>
+    <div class="steps reveal">
+      <div class="step">
+        <div>
+          <h4>下载对应安装包</h4>
+          <p>打开<a href="go/download/">下载页</a>，按系统与芯片选择：macOS 选 <code>.dmg</code>，Windows 选 <code>setup.exe</code> 或免安装压缩包。下载统一走网盘，国内访问更快。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div>
+          <h4>安装并首次放行</h4>
+          <p>macOS 把 <b>MyDouyin.app</b> 拖入「应用程序」，首次打开在「隐私与安全性」点「仍要打开」；Windows SmartScreen 提示时点「更多信息 → 仍要运行」。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div>
+          <h4>选择模式，按需登录</h4>
+          <p>红果短剧、MyTV 无需账号；抖音、B站、YouTube、人人视频可免登录看公开内容，需要互动或同步时再单独登录，各端会话互相独立。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div>
+          <h4>按习惯调设置</h4>
+          <p>全局倍速、跳过直播、字幕开关、海外代理、窗口置顶都在「设置」里；更新会通过应用内签名增量包完成，不需要重装。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 平台支持 ================= -->
+<section id="platforms" style="padding-top:6px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="txt">
+        <span class="sec-num">08 / 平台支持</span>
+        <h2>能跑在哪</h2>
+        <p>两个正式平台，两个社区实验性适配。Linux 与 Android TV 目前只覆盖部分场景，遇到问题欢迎提 issue。</p>
+      </div>
+      <a class="sec-more" href="devices.html">详细设备要求 →</a>
+    </div>
+    <div class="tbl-wrap reveal">
+      <table>
+        <caption class="sr-only">MyDouyin 平台与系统要求</caption>
+        <thead>
+          <tr><th scope="col">平台</th><th scope="col">系统要求</th><th scope="col">形态</th><th scope="col">状态</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>macOS</b></td>
+            <td>macOS 13 Ventura 及以上 · Apple Silicon 或 Intel</td>
+            <td>完整十种模式，AVFoundation 原生硬解，应用内增量更新</td>
+            <td><span class="tag ok">正式</span></td>
+          </tr>
+          <tr>
+            <td><b>Windows</b></td>
+            <td>Windows 10 / 11 · x64 或 ARM64</td>
+            <td>完整十种模式，Media Foundation 硬解，红果 HEVC 可一键安装扩展</td>
+            <td><span class="tag ok">正式</span></td>
+          </tr>
+          <tr>
+            <td><b>Linux</b></td>
+            <td>x86_64 · GTK3 / WebKitGTK 4.1 / GStreamer</td>
+            <td>MyGo（OpenGL）界面，GStreamer 播放，VA-API / NVDEC 硬解</td>
+            <td><span class="tag beta">实验性</span></td>
+          </tr>
+          <tr>
+            <td><b>Android TV</b></td>
+            <td>Android 5.1+（API 22 有独立老版包）· arm64-v8a / armeabi-v7a</td>
+            <td>8 种视频模式与番茄小说阅读器，可与电脑配对同步订阅</td>
+            <td><span class="tag beta">实验性</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ 预览 ================= -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="txt">
+        <span class="sec-num">09 / 常见问题</span>
+        <h2>先看这几个，八成的问题有答案</h2>
+        <p>完整清单在<a href="faq.html">问题排查</a>页，按「安装 → 播放 → 内容 → 网络 → 数据」分类。</p>
+      </div>
+      <a class="sec-more" href="faq.html">查看全部问题 →</a>
+    </div>
+    <div class="reveal">
+      <details>
+        <summary>MyDouyin 是播放器吗？</summary>
+        <div class="body">
+          <p>是，但不只是播放器。内置的原生播放器负责抖音、红果短剧、B站、YouTube、人人视频、MyTV 与聚合直播的硬件解码；此外还有番茄小说阅读与喜马拉雅听书，所以整体称为「桌面客户端」更准确。</p>
+        </div>
+      </details>
+      <details>
+        <summary>MyDouyin 是模拟器或套壳浏览器吗？</summary>
+        <div class="body">
+          <p>都不是。界面由 Go 与 MyGo 直接绘制，视频走 macOS AVFoundation 或 Windows Media Foundation 的系统解码管线，不常驻 Chromium、不需要安卓运行时。需要签名或登录时才会按需拉起很小的网页视图，用完即释放。</p>
+        </div>
+      </details>
+      <details>
+        <summary>要花钱吗？有广告、内购或捐赠吗？</summary>
+        <div class="body">
+          <p>免费、开源（Apache-2.0）、无广告、无内购，项目也不接受捐赠。遇到收费下载或「代装服务」都是第三方转卖，与项目无关。</p>
+        </div>
+      </details>
+      <details>
+        <summary>不登录可以直接用吗？</summary>
+        <div class="body">
+          <p>可以。红果短剧与 MyTV 无需账号；抖音、TikTok、B站、YouTube、人人视频可免登录浏览公开内容；番茄小说免登录直读免费章节；聚合直播与喜马拉雅可匿名收看收听公开内容。</p>
+        </div>
+      </details>
+      <details>
+        <summary>Windows 上需要另外装 FFmpeg、HEIC 或 HEVC 扩展吗？</summary>
+        <div class="body">
+          <p>不需要 FFmpeg、yt-dlp 或 HEIC 扩展。红果短剧使用 HEVC(H.265)，如果系统缺少解码器，播放时点「一键安装」即可装上微软免费的 HEVC 扩展，不需要经过微软商店。</p>
+        </div>
+      </details>
+      <details>
+        <summary>看视频会不会把硬盘写满？</summary>
+        <div class="body">
+          <p>macOS 端显式关闭了 AVFoundation 的持久媒体缓存，只保留少量内存预读；本地封面缓存也有数量上限与清理策略。Windows 端同样不依赖外部缓存文件。</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<div class="wrap">
+  <div class="cta-band reveal">
+    <h2>先确认设备能跑，再下载</h2>
+    <p>macOS 12 及更早版本、32 位 Windows、x86 安卓盒子都不在支持范围内；Linux 与 Android TV 为实验性适配。先看一眼设备要求能省很多时间。</p>
+    <div class="cta">
+      <a class="btn primary" href="go/download/">下载 MyDouyin <small>v0.3.0</small></a>
+      <a class="btn" href="devices.html">设备要求</a>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<!-- ================= 页脚 ================= -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html">
+          <img src="assets/images/douyin-icon.png" alt="MyDouyin 应用图标" width="28" height="28" decoding="async">
+          <b>MyDouyin</b>
+        </a>
+        <p>用 Go 与 MyGo 构建的开源原生桌面客户端，把十个视频、直播、小说与有声书平台收进同一个窗口。</p>
+        <div class="mono">mydouyin.com.cn · Apache-2.0</div>
+      </div>
+      <div class="foot-col">
+        <h4>产品</h4>
+        <a href="index.html#modes">十种模式</a>
+        <a href="docs.html">使用教程</a>
+        <a href="devices.html">设备要求</a>
+        <a href="faq.html">常见问题</a>
+      </div>
+      <div class="foot-col">
+        <h4>支持</h4>
+        <a href="faq.html">常见问题</a>
+        <a href="docs.html">安装教程</a>
+        <a href="mailto:contact@mydouyin.com.cn">联系邮箱</a>
+</div>
+      <div class="foot-col">
+        <h4>条款</h4>
+        <a href="privacy.html">隐私政策</a>
+        <a href="terms.html">使用条款</a>
+        <a href="faq.html#data">数据存放位置</a>
+      </div>
+    </div>
+    <p class="disclaim">
+      <b>声明：</b>MyDouyin 是个人开源项目，与抖音、红果短剧、番茄小说、TikTok、字节跳动、哔哩哔哩、YouTube / Google、人人视频、虎牙直播、斗鱼直播及喜马拉雅均无任何官方关联。软件不附带、不提供任何影片、网盘、直播源、书籍或音频内容；MyTV 的全部片源来自用户自行添加的订阅与服务器，MyFanqie 仅直读免费章节、不绕过任何付费鉴权。请仅使用个人账号合理浏览，并遵守对应平台的服务条款。本站仅提供软件介绍与下载入口，不存放任何安装包文件。© <span data-year>2026</span> mydouyin.com.cn
+    </p>
+  </div>
+</footer>
+
+<div class="fab-stack">
+  <button class="fab to-top" type="button" data-to-top aria-label="回到顶部">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg>
+  </button>
+  <a class="fab fab-report" href="report.html" aria-label="投诉与版权" title="投诉与版权">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+  </a>
+</div>
+
+<script src="assets/js/site.js?v=20261210" defer></script>
+</body>
+</html>

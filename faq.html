@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MyDouyin - 常见问题与排查</title>
+<meta name="description" content="MyDouyin 常见问题：安装被系统拦截、红果短剧 HEVC 报错 0xc00d36b4、TikTok / YouTube 代理配置、MyTV 片源、番茄小说付费章节、数据存放位置与卸载清理。">
+<meta name="theme-color" content="#f6f6fa">
+<link rel="canonical" href="https://mydouyin.com.cn/faq.html">
+<link rel="icon" type="image/png" href="assets/images/douyin-icon.png">
+<link rel="apple-touch-icon" href="assets/images/douyin-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MyDouyin">
+<meta property="og:title" content="MyDouyin - 常见问题与排查">
+<meta property="og:description" content="安装、播放、红果 H.265、代理、片源与数据位置的常见问题，每条都写清楚原因和具体动作。">
+<meta property="og:url" content="https://mydouyin.com.cn/faq.html">
+<meta property="og:image" content="https://mydouyin.com.cn/assets/images/screenshots/player.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/css/site.css?v=20261210">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html" aria-label="MyDouyin 首页">
+      <img src="assets/images/douyin-icon.png" alt="MyDouyin 应用图标" width="28" height="28" decoding="async">
+      <b>MyDouyin</b>
+      <span class="ver">v0.3.0</span>
+    </a>
+    <button class="menu-btn" type="button" data-menu-btn aria-expanded="false" aria-controls="site-drawer">
+      <span class="bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      菜单
+    </button>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="docs.html">使用教程</a>
+      <a href="devices.html">设备要求</a>
+      <a href="faq.html" class="on" aria-current="page">常见问题</a>
+      <a href="blog.html">文章</a>
+    </nav>
+    <a class="btn primary nav-dl" href="go/download/">立即下载</a>
+  </div>
+</header>
+
+<div class="drawer" id="site-drawer" data-drawer hidden>
+  <div class="drawer-mask" data-drawer-mask></div>
+  <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="站点导航">
+    <div class="drawer-head">
+      <span>MENU / 导航</span>
+      <button class="drawer-close" type="button" data-drawer-close aria-label="关闭菜单">×</button>
+    </div>
+    <nav class="drawer-links">
+      <a href="index.html">首页</a>
+      <a href="docs.html">使用教程</a>
+      <a href="devices.html">设备要求</a>
+      <a href="faq.html" class="on" aria-current="page">常见问题</a>
+      <a href="blog.html">文章</a>
+      <a href="go/download/">下载</a>
+    </nav>
+    <a class="btn primary drawer-dl" href="go/download/">前往下载页</a>
+    <p class="drawer-note">mydouyin.com.cn · v0.3.0</p>
+  </div>
+</div>
+
+<main>
+<div class="wrap">
+  <div class="page-head">
+    <p class="crumb"><a href="index.html">首页</a><i>/</i><span>常见问题</span></p>
+    <p class="kicker"><span class="dot" aria-hidden="true"></span>FAQ / 问题排查</p>
+    <h1>常见问题与排查</h1>
+    <p class="lede">按「安装 → 播放 → 内容 → 网络 → 数据」分类。每条都写清楚原因和具体动作，能自己解决的就先按下面处理；本页没有覆盖的情况，整理好版本号与诊断信息，再对照<a href="docs.html">使用教程</a>和<a href="devices.html">设备要求</a>检查一遍。</p>
+    <p class="hero-meta">
+      <span>当前版本 v0.3.0</span>
+      <span>macOS 13+ / Windows 10/11</span>
+      <span>安装步骤见<a href="docs.html">使用教程</a></span>
+    </p>
+  </div>
+</div>
+
+<div class="wrap" style="padding-top:24px;padding-bottom:20px">
+
+  <!-- ================= 安装 ================= -->
+  <div class="faq-group" id="install">
+    <h2>安装与启动</h2>
+
+    <details>
+      <summary>macOS 提示「无法验证开发者」或「已损坏」怎么办？</summary>
+      <div class="body">
+        <p>MyDouyin 尚未做 Apple 官方公证，Gatekeeper 会拦截首次运行。把 <b>MyDouyin.app</b> 拖入「应用程序」后，打开「系统设置 → 隐私与安全性」，在底部点「仍要打开」。</p>
+        <p>如果提示「已损坏」，在终端执行下面这行再打开：</p>
+        <pre><code>xattr -dr com.apple.quarantine /Applications/MyDouyin.app</code></pre>
+        <p>这是去隔离属性，不会更改应用本体，也没有安全风险以外的副作用。</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Windows 第一次运行被 SmartScreen 拦截？</summary>
+      <div class="body">
+        <p>点「更多信息 → 仍要运行」即可。安装包未做代码签名，SmartScreen 的提示属于常规行为。</p>
+        <p>想确认文件完整，可对照网盘内的 <code>SHA256SUMS</code>，在 PowerShell 里执行 <code>Get-FileHash .\文件名</code> 比对哈希。</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>下载下来应该选哪个文件？</summary>
+      <div class="body">
+        <ul>
+          <li><b>macOS</b>：M 系列芯片选 <code>arm64.dmg</code>，Intel 选 <code>amd64.dmg</code>。</li>
+          <li><b>Windows</b>：绝大多数电脑选 <code>amd64</code>；骁龙等 ARM 设备选 <code>arm64</code>。安装版 <code>setup.exe</code> 与免安装 <code>tar.gz</code> 任选。</li>
+          <li><b>Linux</b>：Debian / Ubuntu 用 <code>.deb</code>，Fedora / openSUSE 用 <code>.rpm</code>，其它发行版用 <code>.tar.gz</code>，安装命令见<a href="docs.html#install">使用教程</a>。</li>
+          <li><b>Android TV</b>：不确定架构就装 <code>universal</code>；Android 5.1 老电视装 <code>api22</code> 包。</li>
+        </ul>
+        <p>全部安装包在<a href="go/download/">下载页</a>对应的夸克网盘里。</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>可以同时开两个窗口 / 两份应用吗？</summary>
+      <div class="body">
+        <p>不建议。应用按单实例运行，防止多开互相把登录态踢掉。需要多屏时用「页面内多格布局」（MyLive）或分屏副栏，而不是启动第二份应用。</p>
+      </div>
+    </details>
+  </div>
+
+  <!-- ================= 播放 ================= -->
+  <div class="faq-group" id="play">
+    <h2>播放与解码</h2>
+
+    <details>
+      <summary>Windows 播放红果短剧报 <code>0xc00d36b4</code> / <code>0xc00db3b3</code>？</summary>
+      <div class="body">
+        <p>红果短剧的视频全部是 HEVC（H.265）。系统缺少微软的 HEVC 解码器时，Media Foundation 会返回这类错误。</p>
+        <ul>
+          <li>没装扩展：播放时点「一键安装」，会直接从微软下载服务器取免费的「HEVC Video Extensions from Device Manufacturer」，不经过微软商店，装好自动续播。</li>
+          <li>装过付费版导致 <code>0xc00db3b3</code>：点「一键修复」，会卸掉付费版换装免费版。</li>
+          <li>仍失败：打开「设置 → 更新 → 诊断信息」点「复制」，把内容连同版本号、显卡型号发到 issue。</li>
+        </ul>
+        <p>请不要从第三方网站下载所谓「HEVC 解码包」，授权校验过不去，还会引入风险。</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Windows 上还需要装 FFmpeg、yt-dlp、Node 或 HEIC 扩展吗？</summary>
+      <div class="body">
+        <p>都不需要。视频由系统 Media Foundation 直接硬解；YouTube 用内置纯 Go SABR 解析，不依赖 yt-dlp / Node / Deno；红果的签名 HEIC 封面由内置纯 Go 解码器转成 JPEG 缓存。</p>
+        <p>唯一可能缺的是 HEVC 解码器，那就是上一条的情况。Windows N / KN 精简版还需要在「设置 → 应用 → 可选功能」里安装 Media Feature Pack。</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>如何让所有视频默认 2 倍速？</summary>
+      <div class="body">
+        <p>打开「设置 → 播放 → 全局倍速」选择 <code>2x</code>。切换视频、切集、切换模式、重启应用后都会保留；播放器下方的倍速菜单也会同步修改这个设置。直播保持原速。</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>长视频弹幕只有前面一段？</summary>
+      <div class="body">
+        <p>B 站弹幕按每 6 分钟一段加载（每段约 3000 条、最多 60 段），长视频会自动续载后续分段，右侧还有独立的「弹幕」列表标签。若整段都没有，先确认视频本身是否关闭了弹幕。</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>macOS 长时间刷视频会不会把硬盘写满？</summary>
+      <div class="body">
+        <p>不会。macOS 端显式启用了 <code>AVURLAssetUsesNoPersistentCacheKey</code>，只保留少量内存预读，不会把整段视频写进 <code>$TMPDIR/MediaCache</code>。本地封面缓存有数量上限与清理策略。</p>
+        <p>相关数据口径见仓库 <code>PERFORMANCE.md</code>。</p>
+      </div>
+    </details>
+  </div>
+
+  <!-- ================= 内容 ================= -->
+  <div class="faq-group" id="content">
+    <h2>红果、MyTV 与内容边界</h2>
+
+    <details>
+      <summary>红果短剧在 Mac / Windows 上不用安卓模拟器能看吗？</summary>
+      <div class="body">
+        <p>可以。打开应用后按 <kbd>⌘2</kbd>（Windows <kbd>Ctrl+2</kbd>）进入 MyHongguo 模式，全程免登录匿名运行，支持双星引力场、发现、榜单、分类、上新、搜索、剧集详情、弹幕、评论与断点续播。</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>红果提示地区限制、加载不出来或频繁风控？</summary>
+      <div class="body">
+        <p>点右上角齿轮打开「设置」，在「红果短剧 (MyHongguo)」分区确认「绕过系统代理直连」是开启状态（默认开启）。如果匿名设备被限流，点「重置匿名设备」重新生成匿名身份。</p>
+        <p>进阶用户可在同一分区填写自定义的远端签名服务地址与 Token。</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>MyTV 打开为什么没有片？自带片源吗？</summary>
+      <div class="body">
+        <p>MyTV 自己不内置、不提供、也不推荐任何片源。第一次进入时，在「片源管理」里添加 TVBox 订阅、OpenList / WebDAV 网盘或 M3U / TXT 直播源后才能看片和搜索。</p>
+        <p>推荐填 alist-tvbox 后台「系统配置 → T4 接口」里的 <code>/t4/{token}</code> 地址，阿里、夸克、115 网盘和插件源都能通过它播放，不需要安卓源引擎。</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>订阅里的安卓 JAR / 脚本站点（type 3）怎么用？</summary>
+      <div class="body">
+        <p>需要另装可选的安卓源引擎（独立进程，基于 GPL-3.0 的 xiugou-tv，不打包进 MyDouyin）。在「设置 → MyTV」点「一键安装」，或点片源提示条里的「安装安卓源引擎」。安装包自带 Java，不用另装运行时；引擎在需要时才启动，随应用退出。</p>
+        <p>普通订阅、网盘与直播用不到这个引擎。</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>番茄小说能看付费章节吗？</summary>
+      <div class="body">
+        <p>不能，也不应该。MyFanqie 只直读免费章节；付费章节、付费故事与付费出版物保持锁定，不绕过任何付费鉴权。自定义书源与可选外部 HTTP Sidecar 由用户自行提供并自行确认合法性。</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>喜马拉雅的「免费收听时长兑换」是怎么算的？</summary>
+      <div class="body">
+        <p>登录后可用极速版的免费福利收听时长兑换 VIP / 付费章节的播放授权。桌面端与 TV 端都按真实收听时长诚实计量核销，不会伪造零扣费；未登录时公开内容可直接收听并保存在本机。</p>
+      </div>
+    </details>
+  </div>
+
+  <!-- ================= 网络 ================= -->
+  <div class="faq-group" id="network">
+    <h2>网络与代理</h2>
+
+    <details>
+      <summary>海外代理会不会影响抖音、红果、B站、人人视频、番茄小说？</summary>
+      <div class="body">
+        <p>不会。代理只给 TikTok、YouTube 与 MyTV 使用；抖音、红果短剧、B站、人人视频、番茄小说与聚合直播保持直连。</p>
+        <p>留空时自动识别系统代理（macOS 读网络代理设置、Windows 读 Internet 选项，开关变化 5 秒内跟进），也可以手动填 <code>http://</code> 或 <code>socks5://</code> 地址。MyTV 的视频流先直连，连不上才走代理；局域网、<code>.local</code> 与 Tailscale（<code>100.64.0.0/10</code>）地址始终直连。</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>用 Clash 一类分流工具时，抖音验证码总报「网络环境较差」？</summary>
+      <div class="body">
+        <p>通常是把字节跳动的公共域名拆散了。抖音的验证码与登录页会用到 <code>zijieapi.com</code>、<code>bytedance.com</code>、<code>byteimg.com</code>，只直连 <code>GEOSITE,douyin</code> 不够，同一会话会同时出现国内和海外 IP。</p>
+        <p>推荐规则顺序：</p>
+        <pre><code>GEOSITE,tiktok,PROXY
+GEOSITE,bytedance,DIRECT
+GEOSITE,cn,DIRECT</code></pre>
+        <p>注意 <code>bytedance</code> 列表里也包含 tiktok.com，所以 tiktok 那条必须放在前面。</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>TikTok 与 YouTube 如何指定区域或单独配置代理？</summary>
+      <div class="body">
+        <p>进入 MyTikTok（<kbd>⌘3</kbd>）或 MyYouTube（<kbd>⌘5</kbd>），在「设置 → 海外网络代理（TikTok / YouTube 共用）」填写代理地址，并可在 TikTok 分区指定区域。两者共用一条代理链路，留空则跟随系统代理。</p>
+      </div>
+    </details>
+  </div>
+
+  <!-- ================= 数据 ================= -->
+  <div class="faq-group" id="data">
+    <h2>数据、账号与更新</h2>
+
+    <details>
+      <summary>登录凭证、追剧与阅读记录保存在哪里？</summary>
+      <div class="body">
+        <p>全部只保存在本机标准应用配置目录：</p>
+        <ul>
+          <li><b>macOS</b>：<code>~/Library/Application Support/Douyin</code>、<code>~/Library/Application Support/TikTok</code>、<code>~/Library/Application Support/mydouyin</code></li>
+          <li><b>Windows</b>：<code>%APPDATA%</code> 下对应目录</li>
+        </ul>
+        <p>常见文件：B站会话 <code>bilibili-session.json</code>、YouTube <code>youtube-session.json</code>、人人视频 <code>renren-session.json</code>（0600 权限）、跨平台历史 <code>hub.json</code>、MyTV 状态在 <code>Douyin/tvbox/</code>、番茄书架与书源在 <code>Douyin/fanqie/</code>、聚合直播订阅在 <code>live-follows.json</code>。可选网页账号凭证、Sidecar Token 与 TTS API Key 存在系统钥匙串，不写入 <code>settings.json</code>。</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>换电脑怎么迁移？</summary>
+      <div class="body">
+        <p>目前没有云端同步。迁移时退出应用，拷贝上述配置目录到新机器对应位置即可保留登录态、设置与观看/阅读/收听进度。红果的「我的追剧」与最近观看、番茄书架与书签也可以用应用内的导出 / 导入功能做 JSON 备份。</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>怎么彻底卸载并清理数据？</summary>
+      <div class="body">
+        <p>macOS 把 <b>MyDouyin.app</b> 从「应用程序」删除，再删除 <code>~/Library/Application Support/</code> 下的 <code>Douyin</code>、<code>TikTok</code>、<code>mydouyin</code> 目录；Windows 在「应用」里卸载后删除 <code>%APPDATA%</code> 下对应目录。钥匙串里的凭证请在「钥匙串访问」或「凭据管理器」中手动删除。</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>更新需要重新下载安装包吗？</summary>
+      <div class="body">
+        <p>不需要。应用会在后台检查 Cloudflare R2 更新源，窗口右上角出现更新胶囊后点击，即可查看更新日志、下载签名增量包并自动重启完成升级。覆盖安装或应用内热更新都会保留登录态、设置与进度。</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>要花钱吗？有广告、内购或捐赠吗？</summary>
+      <div class="body">
+        <p>免费、开源（Apache-2.0）、无广告、无内购，项目也不接受捐赠。任何收费下载或「代装服务」都是第三方转卖，与项目无关。本站只提供介绍与网盘下载入口，不存放任何安装包。</p>
+      </div>
+    </details>
+  </div>
+
+  <!-- ================= 其他 ================= -->
+  <div class="faq-group" id="other">
+    <h2>其他</h2>
+
+    <details>
+      <summary>MyDouyin 是播放器吗？</summary>
+      <div class="body">
+        <p>是，但不只是播放器。内置的原生播放器负责抖音、红果短剧、B站、YouTube、人人视频、MyTV 与聚合直播的硬件解码；此外还有番茄小说阅读与喜马拉雅听书，所以整体称为「桌面客户端」更准确。</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>MyDouyin 和抖音官方是什么关系？</summary>
+      <div class="body">
+        <p>没有关系。MyDouyin 是个人开源项目，与抖音、红果短剧、番茄小说、TikTok、字节跳动、哔哩哔哩、YouTube / Google、人人视频、虎牙直播、斗鱼直播及喜马拉雅均无任何官方关联。请仅使用个人账号合理浏览，并遵守对应平台的服务条款。</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>应用是 Electron 或安卓模拟器套壳吗？</summary>
+      <div class="body">
+        <p>不是。界面由 Go 与 MyGo 原生绘制，视频走系统解码管线；需要登录或签名时按需拉起很小的网页视图，闲置后自动销毁（抖音签名页闲置 10 秒、YouTube 隐藏 WebView 闲置 3 分钟）。不常驻 Chromium，也不加载安卓运行时。</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>可以从源码自己构建吗？</summary>
+      <div class="body">
+        <p>可以，需要 Go 1.27.3+。macOS 上 <code>./scripts/build-release.sh</code> 会同时输出多平台包；Windows 用 <code>./scripts/build-windows.ps1</code>。完整命令见<a href="docs.html#build">使用教程</a>与仓库 <code>CONTRIBUTING.md</code>。</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="cta-band" style="margin-top:34px">
+    <h2>没找到答案？</h2>
+    <p>先确认版本号与系统版本，再对照使用教程与设备要求逐项检查。多数问题都能在「安装与启动」「播放与解码」两组里找到对应条目；仍无进展时，把版本号、系统版本、错误码与复现步骤整理好，通过页脚的联系邮箱发送。</p>
+    <div class="cta">
+      <a class="btn primary" href="docs.html">回看使用教程</a>
+      <a class="btn" href="devices.html">设备要求</a>
+      <a class="btn" href="mailto:contact@mydouyin.com.cn">联系邮箱</a>
+      <a class="btn ghost" href="go/download/">下载页</a>
+    </div>
+  </div>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html">
+          <img src="assets/images/douyin-icon.png" alt="MyDouyin 应用图标" width="28" height="28" decoding="async">
+          <b>MyDouyin</b>
+        </a>
+        <p>用 Go 与 MyGo 构建的开源原生桌面客户端，把十个视频、直播、小说与有声书平台收进同一个窗口。</p>
+        <div class="mono">mydouyin.com.cn · Apache-2.0</div>
+      </div>
+      <div class="foot-col">
+        <h4>产品</h4>
+        <a href="index.html#modes">十种模式</a>
+        <a href="docs.html">使用教程</a>
+        <a href="devices.html">设备要求</a>
+        <a href="faq.html">常见问题</a>
+      </div>
+      <div class="foot-col">
+        <h4>支持</h4>
+        <a href="faq.html">常见问题</a>
+        <a href="docs.html">安装教程</a>
+        <a href="mailto:contact@mydouyin.com.cn">联系邮箱</a>
+</div>
+      <div class="foot-col">
+        <h4>条款</h4>
+        <a href="privacy.html">隐私政策</a>
+        <a href="terms.html">使用条款</a>
+        <a href="faq.html#data">数据存放位置</a>
+      </div>
+    </div>
+    <p class="disclaim">
+      <b>声明：</b>MyDouyin 是个人开源项目，与抖音、红果短剧、番茄小说、TikTok、字节跳动、哔哩哔哩、YouTube / Google、人人视频、虎牙直播、斗鱼直播及喜马拉雅均无任何官方关联。软件不附带、不提供任何影片、网盘、直播源、书籍或音频内容；MyTV 的全部片源来自用户自行添加的订阅与服务器，MyFanqie 仅直读免费章节、不绕过任何付费鉴权。请仅使用个人账号合理浏览，并遵守对应平台的服务条款。本站仅提供软件介绍与下载入口，不存放任何安装包文件。© <span data-year>2026</span> mydouyin.com.cn
+    </p>
+  </div>
+</footer>
+
+<div class="fab-stack">
+  <button class="fab to-top" type="button" data-to-top aria-label="回到顶部">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg>
+  </button>
+  <a class="fab fab-report" href="report.html" aria-label="投诉与版权" title="投诉与版权">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+  </a>
+</div>
+
+<script src="assets/js/site.js?v=20261210" defer></script>
+</body>
+</html>

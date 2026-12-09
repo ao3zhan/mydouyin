@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MyDouyin - 原生客户端到底省在哪：65 MB 内存、零写盘与按需签名</title>
+<meta name="description" content="MyDouyin 性能实测解读：macOS 1080p 硬解约 65 MB、关闭持久媒体缓存实现零写盘、80 MB 签名页闲置自动释放、按需 WebView 与连接池优化，并说明原生方案的代价。">
+<meta name="theme-color" content="#f6f6fa">
+<link rel="canonical" href="https://mydouyin.com.cn/blog/native-runtime.html">
+<link rel="icon" type="image/png" href="../assets/images/douyin-icon.png">
+<link rel="apple-touch-icon" href="../assets/images/douyin-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MyDouyin">
+<meta property="og:title" content="MyDouyin - 原生客户端到底省在哪：65 MB 内存、零写盘与按需签名">
+<meta property="og:description" content="把实测数字和对应改动放在一起看：65 MB 解码进程、零持久缓存、按需签名页与隐藏 WebView。">
+<meta property="og:url" content="https://mydouyin.com.cn/blog/native-runtime.html">
+<meta property="og:image" content="https://mydouyin.com.cn/assets/images/screenshots/player.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/css/site.css?v=20261210">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "原生客户端到底省在哪：65 MB 内存、零写盘与按需签名",
+      "description": "MyDouyin 性能实测解读：macOS 1080p 硬解约 65 MB、关闭持久媒体缓存实现零写盘、80 MB 签名页闲置自动释放、按需 WebView 与连接池优化，并说明原生方案的代价。",
+      "datePublished": "2026-12-03",
+      "dateModified": "2026-12-03",
+      "inLanguage": "zh-CN",
+      "author": {
+        "@type": "Organization",
+        "name": "MyDouyin"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MyDouyin",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mydouyin.com.cn/assets/images/douyin-icon.png"
+        }
+      },
+      "image": "https://mydouyin.com.cn/assets/images/screenshots/player.webp",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mydouyin.com.cn/blog/native-runtime.html"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://mydouyin.com.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "文章",
+          "item": "https://mydouyin.com.cn/blog.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "原生客户端到底省在哪：65 MB 内存、零写盘与按需签名",
+          "item": "https://mydouyin.com.cn/blog/native-runtime.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="../index.html" aria-label="MyDouyin 首页">
+      <img src="../assets/images/douyin-icon.png" alt="MyDouyin 应用图标" width="28" height="28" decoding="async">
+      <b>MyDouyin</b>
+      <span class="ver">v0.3.0</span>
+    </a>
+    <button class="menu-btn" type="button" data-menu-btn aria-expanded="false" aria-controls="site-drawer">
+      <span class="bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      菜单
+    </button>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="../index.html">首页</a>
+      <a href="../docs.html">使用教程</a>
+      <a href="../devices.html">设备要求</a>
+      <a href="../faq.html">常见问题</a>
+      <a href="../blog.html" class="on" aria-current="page">文章</a>
+    </nav>
+    <a class="btn primary nav-dl" href="../go/download/">立即下载</a>
+  </div>
+</header>
+
+<div class="drawer" id="site-drawer" data-drawer hidden>
+  <div class="drawer-mask" data-drawer-mask></div>
+  <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="站点导航">
+    <div class="drawer-head">
+      <span>MENU / 导航</span>
+      <button class="drawer-close" type="button" data-drawer-close aria-label="关闭菜单">×</button>
+    </div>
+    <nav class="drawer-links">
+      <a href="../index.html">首页</a>
+      <a href="../docs.html">使用教程</a>
+      <a href="../devices.html">设备要求</a>
+      <a href="../faq.html">常见问题</a>
+      <a href="../blog.html" class="on" aria-current="page">文章</a>
+      <a href="../go/download/">下载</a>
+    </nav>
+    <a class="btn primary drawer-dl" href="../go/download/">前往下载页</a>
+    <p class="drawer-note">mydouyin.com.cn · v0.3.0</p>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <div class="page-head">
+      <p class="crumb"><a href="../index.html">首页</a><i>/</i><a href="../blog.html">文章</a><i>/</i><span>原生客户端资源占用</span></p>
+      <p class="kicker"><span class="dot" aria-hidden="true"></span>2026-12-03 · 性能实测</p>
+      <h1>原生客户端到底省在哪：65 MB 内存、零写盘与按需签名</h1>
+      <p class="lede">「原生」不是一句口号，它应该体现在任务管理器里。本文把项目实测记录里的关键数字和对应改动放在一起，顺便说清楚这套方案的代价。</p>
+      <p class="meta"><span>适用版本 v0.3.0</span><span>数据来源 PERFORMANCE.md / README</span><span>性能</span></p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="article">
+
+      <p class="lead">先给结论：在 macOS 上播放 1080p 视频时，系统解码进程的物理内存大约 65 MB；连续刷视频不会向磁盘写入整段媒体缓存；需要签名或登录时才临时拉起网页视图，闲置后自动销毁。</p>
+
+      <h2 id="memory">65 MB 是怎么来的</h2>
+      <p>改动前，视频层使用旧方案时，macOS 的系统解码进程 <code>VTDecoderXPCService</code> 物理内存约 180 MB。改用 <code>AVPlayerLayer</code> 原生视频层后，这一项降到约 65 MB。差异主要来自视频帧的传递路径：少了一层中间缓冲与拷贝，系统解码器就不必把大量帧数据留在自己的进程里。</p>
+      <div class="kv">
+        <div><b>改动前</b><span>VTDecoderXPCService 约 180 MB</span></div>
+        <div><b>改动后</b><span>约 65 MB（1080p 原生解码）</span></div>
+        <div><b>图形路径</b><span>macOS AVFoundation / Windows Media Foundation + D3D11</span></div>
+        <div><b>外部依赖</b><span>不需要 FFmpeg、yt-dlp、Node 或 Deno</span></div>
+      </div>
+
+      <h2 id="disk">零写盘：连看八条视频写 300 MB 的问题</h2>
+      <p>AVFoundation 默认会把媒体缓存持久化到 <code>$TMPDIR/MediaCache</code>。项目实测中，连续看 8 条视频会向该目录写入约 300 MB。对机械硬盘或小容量 SSD 的机器，这是实打实的负担。</p>
+      <p>解决方式是启用 <code>AVURLAssetUsesNoPersistentCacheKey</code>，只保留少量内存预读，不把整段 MP4 写盘。Windows 端的播放同样不依赖外部缓存文件；本地封面缓存有数量上限与清理策略。</p>
+
+      <h2 id="ondemand">按需拉起，闲置释放</h2>
+      <p>原生客户端并不是完全不碰网页。抖音的点赞、收藏、关注、发评论、发弹幕等写操作需要签名；YouTube 在铸造 BotGuard PoToken 与计算播放签名时需要隐藏 WebView。这些页面都是按需创建、用完即走：</p>
+      <ul>
+        <li>抖音写操作签名页约 80 MB，闲置 <b>10 秒</b>自动销毁；</li>
+        <li>YouTube 隐藏 WebView 闲置 <b>3 分钟</b>自动销毁；</li>
+        <li>十个模式各自懒初始化，只用一个平台时，其它平台不会在冷启动阶段发请求，也不会被动访问系统钥匙串。</li>
+      </ul>
+      <p>换句话说，常驻成本只在你真正使用对应功能时出现，而不是从打开应用的第一秒就开始付。</p>
+
+      <h2 id="lists">长列表与封面的内存控制</h2>
+      <p>网格与评论列表采用虚拟化按需渲染，只渲染视口附近的条目；封面图按 12 路并发下载、4 路并发解码，按显示尺寸缩放，上传 GPU 后立即释放 CPU 侧的像素内存。这样即使一屏几十张竖版海报，内存也不会随滚动无限增长。</p>
+
+      <h2 id="startup">起播与切集延迟</h2>
+      <p>红果的 CENC 首轮探测用 512 KiB 一次覆盖 <code>moov</code> 与开篇关键帧（实测 <code>moov</code> 约 252 KiB）；Windows 代理点播会预检缓存前 256 KiB 头部字节；HTTP 传输连接池提升到 <code>MaxIdleConnsPerHost=16</code>，减少并发封面与分段拉流的重复 TLS 握手。这些改动单项都不大，叠起来就是「点开就能看」和「点开要转圈」的区别。</p>
+
+      <h2 id="compare">和网页版、Electron、模拟器比</h2>
+      <div class="tbl-wrap">
+        <table>
+          <caption class="sr-only">不同形态的桌面客户端对比</caption>
+          <thead><tr><th>维度</th><th>MyDouyin 原生</th><th>浏览器网页版</th><th>Electron / 模拟器</th></tr></thead>
+          <tbody>
+            <tr><td><b>解码</b></td><td>系统硬解，不依赖 FFmpeg</td><td>浏览器媒体栈，持续写缓存</td><td>包装层开销高，风扇明显</td></tr>
+            <tr><td><b>常驻内存</b></td><td>macOS 1080p 约 65 MB</td><td>多标签易涨到数百 MB 至数 GB</td><td>普遍 500 MB 至 2 GB 以上</td></tr>
+            <tr><td><b>磁盘</b></td><td>无持久媒体缓存</td><td>持续写 MediaCache</td><td>虚拟磁盘与缓存文件</td></tr>
+            <tr><td><b>多平台</b></td><td>十种模式单窗口切换</td><td>需多组标签页</td><td>通常只覆盖单一平台</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="cost">代价也要说清楚</h2>
+      <p>原生方案不是没有成本：不同系统的解码链路要分别实现，macOS 与 Windows 各自维护一套；Linux 与 Android TV 目前是实验性适配，依赖 GTK3 / WebKitGTK / GStreamer，只在有限设备上实测过。功能上，MyTV 需要你自己添加片源，番茄小说只直读免费章节，这些边界不因为「原生」而改变。</p>
+
+      <div class="note"><b>数据口径：</b>文中的内存、写盘与延迟数字来自项目 <code>PERFORMANCE.md</code>、更新说明与 README 的实测记录，测试方法与版本均在仓库中；不同设备、系统版本与视频码率下结果会有差异。</div>
+
+      <div class="rel">
+        <h3>相关文章</h3>
+        <a href="v0-3-0.html">v0.3.0 更新解读</a>
+        <a href="hongguo.html">红果短剧电脑版实现</a>
+        <a href="proxy.html">代理隔离与 Clash 分流</a>
+        <a href="../devices.html">设备要求</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="cta-band reveal">
+      <h2>用任务管理器验证一下</h2>
+      <p>安装后播放一条 1080p 视频，在活动监视器或任务管理器里看解码进程与磁盘写入，比任何宣传页都直观。</p>
+      <div class="cta">
+        <a class="btn primary" href="../go/download/">下载 MyDouyin</a>
+        <a class="btn" href="../devices.html">设备要求</a>
+        <a class="btn ghost" href="../blog.html">全部文章</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="../index.html">
+          <img src="../assets/images/douyin-icon.png" alt="MyDouyin 应用图标" width="28" height="28" decoding="async">
+          <b>MyDouyin</b>
+        </a>
+        <p>用 Go 与 MyGo 构建的开源原生桌面客户端，把十个视频、直播、小说与有声书平台收进同一个窗口。</p>
+        <div class="mono">mydouyin.com.cn · Apache-2.0</div>
+      </div>
+      <div class="foot-col">
+        <h4>产品</h4>
+        <a href="../index.html#modes">十种模式</a>
+        <a href="../docs.html">使用教程</a>
+        <a href="../devices.html">设备要求</a>
+        <a href="../faq.html">常见问题</a>
+      </div>
+      <div class="foot-col">
+        <h4>支持</h4>
+        <a href="../faq.html">常见问题</a>
+        <a href="../docs.html">安装教程</a>
+        <a href="mailto:contact@mydouyin.com.cn">联系邮箱</a>
+      </div>
+      <div class="foot-col">
+        <h4>条款</h4>
+        <a href="../privacy.html">隐私政策</a>
+        <a href="../terms.html">使用条款</a>
+        <a href="../faq.html#data">数据存放位置</a>
+      </div>
+    </div>
+    <p class="disclaim">
+      <b>声明：</b>MyDouyin 是个人开源项目，与抖音、红果短剧、番茄小说、TikTok、字节跳动、哔哩哔哩、YouTube / Google、人人视频、虎牙直播、斗鱼直播及喜马拉雅均无任何官方关联。软件不附带、不提供任何影片、网盘、直播源、书籍或音频内容；MyTV 的全部片源来自用户自行添加的订阅与服务器，MyFanqie 仅直读免费章节、不绕过任何付费鉴权。请仅使用个人账号合理浏览，并遵守对应平台的服务条款。本站仅提供软件介绍与下载入口，不存放任何安装包文件。© <span data-year>2026</span> mydouyin.com.cn
+    </p>
+  </div>
+</footer>
+
+<div class="fab-stack">
+  <button class="fab to-top" type="button" data-to-top aria-label="回到顶部">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg>
+  </button>
+  <a class="fab fab-report" href="../report.html" aria-label="投诉与版权" title="投诉与版权">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+  </a>
+</div>
+
+<script src="../assets/js/site.js?v=20261210" defer></script>
+</body>
+</html>

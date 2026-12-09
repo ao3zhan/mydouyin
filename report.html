@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MyDouyin - 投诉与版权</title>
+<meta name="description" content="mydouyin.com.cn 侵权投诉与内容更正页：说明受理范围、处理流程与时限，提供投诉表单与受理邮箱，并附民法典通知删除规则的法律说明。">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#f6f6fa">
+<link rel="canonical" href="https://mydouyin.com.cn/report.html">
+<link rel="icon" type="image/png" href="assets/images/douyin-icon.png">
+<link rel="apple-touch-icon" href="assets/images/douyin-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MyDouyin">
+<meta property="og:title" content="MyDouyin - 投诉与版权">
+<meta property="og:description" content="侵权投诉与内容更正：受理范围、处理流程、时限与投诉表单。">
+<meta property="og:url" content="https://mydouyin.com.cn/report.html">
+<meta property="og:image" content="https://mydouyin.com.cn/assets/images/screenshots/hero.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/css/site.css?v=20261210">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html" aria-label="MyDouyin 首页">
+      <img src="assets/images/douyin-icon.png" alt="MyDouyin 应用图标" width="28" height="28" decoding="async">
+      <b>MyDouyin</b>
+      <span class="ver">v0.3.0</span>
+    </a>
+    <button class="menu-btn" type="button" data-menu-btn aria-expanded="false" aria-controls="site-drawer">
+      <span class="bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      菜单
+    </button>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="docs.html">使用教程</a>
+      <a href="devices.html">设备要求</a>
+      <a href="faq.html">常见问题</a>
+      <a href="blog.html">文章</a>
+    </nav>
+    <a class="btn primary nav-dl" href="go/download/">立即下载</a>
+  </div>
+</header>
+
+<div class="drawer" id="site-drawer" data-drawer hidden>
+  <div class="drawer-mask" data-drawer-mask></div>
+  <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="站点导航">
+    <div class="drawer-head">
+      <span>MENU / 导航</span>
+      <button class="drawer-close" type="button" data-drawer-close aria-label="关闭菜单">×</button>
+    </div>
+    <nav class="drawer-links">
+      <a href="index.html">首页</a>
+      <a href="docs.html">使用教程</a>
+      <a href="devices.html">设备要求</a>
+      <a href="faq.html">常见问题</a>
+      <a href="blog.html">文章</a>
+      <a href="report.html" class="on" aria-current="page">投诉与版权</a>
+      <a href="go/download/">下载</a>
+    </nav>
+    <a class="btn primary drawer-dl" href="go/download/">前往下载页</a>
+    <p class="drawer-note">mydouyin.com.cn · v0.3.0</p>
+  </div>
+</div>
+
+<main>
+  <section class="page-head">
+    <div class="wrap">
+      <p class="crumb"><a href="index.html">首页</a> <i>/</i> 投诉与版权</p>
+      <p class="kicker"><span class="dot" aria-hidden="true"></span>投诉与版权 / REPORT</p>
+      <h1>侵权投诉与内容更正</h1>
+      <p class="lede">
+        本页用于处理权利主张与内容更正。请按表单填写后提交，系统会把内容整理成一封邮件发到本站受理邮箱；
+        你也可以直接写邮件到 <a href="mailto:contact@mydouyin.com.cn">contact@mydouyin.com.cn</a>，并附上证明材料。
+      </p>
+      <p class="hero-meta">
+        <span>受理后 3 个工作日内答复</span>
+        <span>材料齐全 48 小时内处理</span>
+        <span>本站不存放安装包与内容文件</span>
+      </p>
+    </div>
+  </section>
+
+  <section style="padding-top:6px">
+    <div class="wrap">
+      <div class="article">
+
+        <div class="scope">
+          <div>
+            <h3>可以受理</h3>
+            <ul>
+              <li>著作权、商标权等权利被侵犯</li>
+              <li>站内文字、截图、数据有事实性错误</li>
+              <li>链接失效、页面打不开</li>
+              <li>要求更正或下架某段内容</li>
+            </ul>
+          </div>
+          <div>
+            <h3>不受理</h3>
+            <ul>
+              <li>索取软件安装包、账号或会员内容</li>
+              <li>要求删除第三方网盘上的文件</li>
+              <li>软件安装、闪退等技术问题（请先看常见问题）</li>
+              <li>要求删除客观的负面评价</li>
+            </ul>
+          </div>
+        </div>
+
+        <h2 id="form">提交投诉</h2>
+        <p class="form-tip">带 <span class="req">*</span> 的为必填。提交后会打开你的邮件客户端，正文已按格式整理好，把证明材料作为附件加上即可发送。</p>
+
+        <form class="cform" id="complaint-form" novalidate>
+          <div class="field">
+            <label for="type">投诉类型 <span class="req">*</span></label>
+            <select id="type" name="type" required>
+              <option value="">请选择</option>
+              <option>著作权侵权</option>
+              <option>商标权侵权</option>
+              <option>内容失实或有误</option>
+              <option>链接失效</option>
+              <option>要求下架内容</option>
+              <option>其他</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="url">涉及页面地址 <span class="req">*</span></label>
+            <input id="url" name="url" type="text" placeholder="https://mydouyin.com.cn/xxx.html，多个用逗号分隔" required>
+          </div>
+
+          <div class="field">
+            <label for="detail">具体内容 <span class="req">*</span></label>
+            <textarea id="detail" name="detail" rows="4" placeholder="指出具体段落、图片或数据，以及你认为的问题所在" required></textarea>
+          </div>
+
+          <div class="two">
+            <div class="field">
+              <label for="who">你的姓名或单位 <span class="req">*</span></label>
+              <input id="who" name="who" type="text" placeholder="个人写姓名，单位写全称" required>
+            </div>
+            <div class="field">
+              <label for="mail">联系邮箱 <span class="req">*</span></label>
+              <input id="mail" name="mail" type="email" placeholder="用于回复处理结果" required>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="proof">权属说明与证明材料</label>
+            <textarea id="proof" name="proof" rows="3" placeholder="说明你与该内容的权利关系；著作权登记、商标证、授权书等请作为邮件附件发送"></textarea>
+          </div>
+
+          <div class="field">
+            <label for="want">希望的处理方式</label>
+            <select id="want" name="want">
+              <option>更正表述</option>
+              <option>删除内容</option>
+              <option>替换链接</option>
+              <option>断开外链</option>
+              <option>其他</option>
+            </select>
+          </div>
+
+          <label class="check">
+            <input type="checkbox" id="honest" required>
+            <span>我确认以上信息真实，愿意为不实陈述承担相应责任。 <span class="req">*</span></span>
+          </label>
+
+          <div class="form-actions">
+            <button class="btn primary" type="submit">提交投诉</button>
+            <a class="btn" href="mailto:contact@mydouyin.com.cn">直接写邮件</a>
+          </div>
+          <p class="form-note" id="form-note">提交即打开邮件客户端；若设备没有配置邮箱，请复制整理好的内容，发到 contact@mydouyin.com.cn。</p>
+        </form>
+
+        <div class="note"><b>提醒：</b>本站只提供软件介绍与下载入口，不托管软件安装包、影片、直播源、书籍或音频文件。涉及夸克网盘内文件的投诉，请直接向该平台提交，本站无法代为删除。</div>
+
+        <h2 id="flow">处理流程</h2>
+        <div class="flow">
+          <div class="flow-item"><b>1</b><div><h4>收到确认</h4><p>3 个工作日内回信确认已收到，并告知还缺哪些材料。</p></div></div>
+          <div class="flow-item"><b>2</b><div><h4>材料核实</h4><p>核对页面地址、权利归属与主张范围，必要时向你索取补充证明。</p></div></div>
+          <div class="flow-item"><b>3</b><div><h4>处理</h4><p>材料齐全且主张成立的，48 小时内下架、更正或断开链接，并在页面标注修改时间。</p></div></div>
+          <div class="flow-item"><b>4</b><div><h4>答复</h4><p>处理结果回信告知；材料不足或主张不成立的，说明理由。</p></div></div>
+        </div>
+
+        <h2 id="law">法律说明</h2>
+        <p>依据《民法典》第一千一百九十五条，权利人认为网络服务提供者所提供的内容侵犯其民事权益的，可以提交通知要求采取删除、屏蔽、断开链接等必要措施。通知应当包含权利人的真实身份信息、侵权内容的定位信息与构成侵权的初步证据。</p>
+        <p>本站不托管软件安装包、账号凭证或任何影音与书籍文件，也不参与第三方网盘的文件存储。涉及网盘内文件的投诉，请直接向该平台提交。</p>
+
+        <div class="note"><b>无官方关联：</b>本站与抖音、红果短剧、番茄小说、TikTok、字节跳动、哔哩哔哩、YouTube / Google、人人视频、虎牙直播、斗鱼直播及喜马拉雅均无任何官方关联。相关名称与图标归各自权利人所有，站内仅用于客观说明软件所适配的平台与功能。</div>
+
+        <div class="rel">
+          <h3>相关</h3>
+          <a href="faq.html">常见问题</a>
+          <a href="terms.html">使用条款</a>
+          <a href="privacy.html">隐私政策</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html">
+          <img src="assets/images/douyin-icon.png" alt="MyDouyin 应用图标" width="28" height="28" decoding="async">
+          <b>MyDouyin</b>
+        </a>
+        <p>用 Go 与 MyGo 构建的开源原生桌面客户端，把十个视频、直播、小说与有声书平台收进同一个窗口。</p>
+        <div class="mono">mydouyin.com.cn · Apache-2.0</div>
+      </div>
+      <div class="foot-col">
+        <h4>产品</h4>
+        <a href="index.html#modes">十种模式</a>
+        <a href="docs.html">使用教程</a>
+        <a href="devices.html">设备要求</a>
+        <a href="faq.html">常见问题</a>
+      </div>
+      <div class="foot-col">
+        <h4>支持</h4>
+        <a href="faq.html">常见问题</a>
+        <a href="docs.html">安装教程</a>
+        <a href="mailto:contact@mydouyin.com.cn">联系邮箱</a>
+      </div>
+      <div class="foot-col">
+        <h4>条款</h4>
+        <a href="privacy.html">隐私政策</a>
+        <a href="terms.html">使用条款</a>
+        <a href="faq.html#data">数据存放位置</a>
+      </div>
+    </div>
+    <p class="disclaim">
+      <b>声明：</b>MyDouyin 是个人开源项目，与抖音、红果短剧、番茄小说、TikTok、字节跳动、哔哩哔哩、YouTube / Google、人人视频、虎牙直播、斗鱼直播及喜马拉雅均无任何官方关联。软件不附带、不提供任何影片、网盘、直播源、书籍或音频内容；MyTV 的全部片源来自用户自行添加的订阅与服务器，MyFanqie 仅直读免费章节、不绕过任何付费鉴权。请仅使用个人账号合理浏览，并遵守对应平台的服务条款。本站仅提供软件介绍与下载入口，不存放任何安装包文件。© <span data-year>2026</span> mydouyin.com.cn
+    </p>
+  </div>
+</footer>
+
+<div class="fab-stack">
+  <button class="fab to-top" type="button" data-to-top aria-label="回到顶部">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg>
+  </button>
+  <a class="fab fab-report" href="report.html" aria-label="投诉与版权" title="投诉与版权">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+  </a>
+</div>
+
+<script>
+(function () {
+  var f = document.getElementById('complaint-form');
+  if (!f) return;
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var g = function (id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; };
+    if (!g('type') || !g('url') || !g('detail') || !g('who') || !g('mail') || !document.getElementById('honest').checked) {
+      alert('请填写所有带星号的必填项，并勾选真实性声明。');
+      return;
+    }
+    var body = [
+      '投诉类型：' + g('type'),
+      '涉及页面：' + g('url'),
+      '具体内容：' + g('detail'),
+      '投诉人：' + g('who'),
+      '联系邮箱：' + g('mail'),
+      '权属说明：' + (g('proof') || '（见附件）'),
+      '处理诉求：' + g('want'),
+      '',
+      '—— 由 mydouyin.com.cn 投诉表单生成 ——'
+    ].join('\n');
+    window.location.href = 'mailto:contact@mydouyin.com.cn'
+      + '?subject=' + encodeURIComponent('【投诉】' + g('type') + ' - ' + g('url').slice(0, 60))
+      + '&body=' + encodeURIComponent(body);
+    var note = document.getElementById('form-note');
+    if (note) note.textContent = '已调用邮件客户端。如果没有反应，请复制上面的内容，发到 contact@mydouyin.com.cn，并附上证明材料。';
+  });
+})();
+</script>
+<script src="assets/js/site.js?v=20261210" defer></script>
+</body>
+</html>

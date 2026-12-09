@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MyDouyin - 设备要求（macOS / Windows / Linux / Android TV）</title>
+<meta name="description" content="MyDouyin 设备要求：macOS 13+（Apple Silicon / Intel）、Windows 10/11（x64 / ARM64），Linux 与 Android TV 为实验性适配；含系统版本、代理与资源占用说明。">
+<meta name="keywords" content="MyDouyin设备要求,MyDouyin支持系统,macOS版本要求,Windows Media Feature Pack,Android TV安装条件">
+<meta name="theme-color" content="#f6f6fa">
+<link rel="canonical" href="https://mydouyin.com.cn/devices.html">
+<link rel="icon" type="image/png" href="assets/images/douyin-icon.png">
+<link rel="apple-touch-icon" href="assets/images/douyin-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MyDouyin">
+<meta property="og:title" content="MyDouyin - 设备要求（macOS / Windows / Linux / Android TV）">
+<meta property="og:description" content="下载前先确认：macOS 13+、Windows 10/11（x64 / ARM64）为正式支持；Linux 与 Android TV 为实验性。含 HEVC 扩展、N/KN 版 Media Feature Pack、网络代理与资源占用的口径说明。">
+<meta property="og:url" content="https://mydouyin.com.cn/devices.html">
+<meta property="og:image" content="https://mydouyin.com.cn/assets/images/screenshots/hero.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/css/site.css?v=20261210">
+<link rel="stylesheet" href="assets/css/pages.css?v=20261210">
+</head>
+<body>
+
+<!-- ================= 顶栏 ================= -->
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html" aria-label="MyDouyin 首页">
+      <img src="assets/images/douyin-icon.png" alt="MyDouyin 应用图标" width="28" height="28" decoding="async">
+      <b>MyDouyin</b>
+      <span class="ver">v0.3.0</span>
+    </a>
+    <button class="menu-btn" type="button" data-menu-btn aria-expanded="false" aria-controls="site-drawer">
+      <span class="bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      菜单
+    </button>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="docs.html">使用教程</a>
+      <a href="devices.html" class="on" aria-current="page">设备要求</a>
+      <a href="faq.html">常见问题</a>
+      <a href="blog.html">文章</a>
+    </nav>
+    <a class="btn primary nav-dl" href="go/download/">立即下载</a>
+  </div>
+</header>
+
+<div class="drawer" id="site-drawer" data-drawer hidden>
+  <div class="drawer-mask" data-drawer-mask></div>
+  <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="站点导航">
+    <div class="drawer-head">
+      <span>MENU / 导航</span>
+      <button class="drawer-close" type="button" data-drawer-close aria-label="关闭菜单">×</button>
+    </div>
+    <nav class="drawer-links">
+      <a href="index.html">首页</a>
+      <a href="docs.html">使用教程</a>
+      <a href="devices.html" class="on" aria-current="page">设备要求</a>
+      <a href="faq.html">常见问题</a>
+      <a href="blog.html">文章</a>
+      <a href="go/download/">下载</a>
+    </nav>
+    <a class="btn primary drawer-dl" href="go/download/">前往下载页</a>
+    <p class="drawer-note">mydouyin.com.cn · v0.3.0</p>
+  </div>
+</div>
+
+<main>
+
+<!-- ================= 页头 ================= -->
+<section class="page-head">
+  <div class="wrap">
+    <p class="crumb"><a href="index.html">首页</a> <i>/</i> 设备要求</p>
+    <p class="kicker"><span class="dot" aria-hidden="true"></span>设备要求 / REQUIREMENTS</p>
+    <h1>先确认设备，再下载</h1>
+    <p class="lede">
+      MyDouyin 正式支持 macOS 13 Ventura 及以上与 Windows 10 / 11，Linux 与 Android TV 是实验性适配。
+      这一页把系统版本、架构、解码链路、网络条件与资源占用一次讲清楚，避免下载完才发现跑不起来。
+    </p>
+    <p class="hero-meta">
+      <span>当前版本 v0.3.0</span>
+      <span>2 个正式平台 · 2 个实验性平台</span>
+      <span>无需 FFmpeg / 模拟器</span>
+    </p>
+  </div>
+</section>
+
+<!-- ================= 正文 ================= -->
+<section style="padding-top:6px">
+  <div class="wrap">
+    <article class="article article--wide">
+
+      <div class="okbox">
+        <p><b>三十秒判断：</b>macOS 13 及以上（M 系列或 Intel）、Windows 10 / 11 的 x64 或 ARM64 机器——直接下载，属于正式支持；Linux x86_64 与 Android TV（5.1 及以上）——可以试，但属于实验性适配；macOS 12 及更早、32 位 Windows、x86 安卓盒子——不在支持范围内。</p>
+      </div>
+
+      <h2 id="platforms"><span class="h-num">01 / 总表</span>平台支持总表</h2>
+      <p>「正式」表示日常使用的主要目标平台，发布包按架构提供安装程序与免安装包；「实验性」表示社区适配、只在有限环境实测过，遇到问题请提 issue。</p>
+      <div class="tbl-wrap">
+        <table>
+          <caption class="sr-only">MyDouyin 平台、系统版本、架构与支持状态</caption>
+          <thead>
+            <tr>
+              <th scope="col">平台</th>
+              <th scope="col">系统版本</th>
+              <th scope="col">架构</th>
+              <th scope="col">形态</th>
+              <th scope="col">状态</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>macOS</b></td>
+              <td>macOS 13 Ventura 及以上（macOS 12 Monterey 及更早不支持）</td>
+              <td>arm64（Apple Silicon）<br>x86_64（Intel）</td>
+              <td>完整十种模式，AVFoundation 零写盘硬解，应用内增量更新</td>
+              <td><span class="tag ok">正式</span></td>
+            </tr>
+            <tr>
+              <td><b>Windows</b></td>
+              <td>Windows 10 / 11</td>
+              <td>x64（amd64）<br>ARM64</td>
+              <td>完整十种模式，Media Foundation + D3D11 硬解，红果 HEVC 可一键安装扩展</td>
+              <td><span class="tag ok">正式</span></td>
+            </tr>
+            <tr>
+              <td><b>Linux</b></td>
+              <td>主流发行版（x86_64）</td>
+              <td>x86_64（amd64）</td>
+              <td>MyGo（OpenGL）界面，GStreamer 播放，VA-API / NVDEC 硬解，WebKitGTK 登录页</td>
+              <td><span class="tag beta">实验性</span></td>
+            </tr>
+            <tr>
+              <td><b>Android TV</b></td>
+              <td>Android 5.1 及以上（API 22 有独立老版包）</td>
+              <td>arm64-v8a<br>armeabi-v7a</td>
+              <td>8 种视频模式与番茄小说阅读器，可与电脑配对同步订阅与登录态</td>
+              <td><span class="tag beta">实验性</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="macos"><span class="h-num">02 / macOS</span>macOS：13 Ventura 起步</h2>
+      <div class="tbl-wrap">
+        <table>
+          <caption class="sr-only">macOS 设备要求</caption>
+          <thead>
+            <tr>
+              <th scope="col">项目</th>
+              <th scope="col">要求</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><b>系统版本</b></td><td>macOS 13 Ventura 及以上。macOS 12 Monterey 及更早版本暂不支持。</td></tr>
+            <tr><td><b>芯片</b></td><td>Apple Silicon（M 系列）或 Intel 均可。</td></tr>
+            <tr><td><b>安装包</b></td><td>Apple Silicon 用 <code>mydouyin-&lt;版本&gt;-arm64.dmg</code>，Intel 用 <code>mydouyin-&lt;版本&gt;-amd64.dmg</code>；选错会被系统拒绝运行。</td></tr>
+            <tr><td><b>怎么分辨芯片</b></td><td>点左上角苹果菜单 →「关于本机」：「芯片」一栏写 Apple M 开头的是 Apple Silicon；「处理器」一栏写 Intel 的是 Intel。</td></tr>
+            <tr><td><b>视频解码</b></td><td>AVFoundation 原生视频层硬解，1080p 解码进程 <code>VTDecoderXPCService</code> 物理内存约 65 MB。</td></tr>
+            <tr><td><b>磁盘</b></td><td>显式启用 <code>AVURLAssetUsesNoPersistentCacheKey</code>，不把视频写入 <code>$TMPDIR/MediaCache</code>，只保留少量内存预读。</td></tr>
+            <tr><td><b>首次运行</b></td><td>未做 Apple 官方公证，Gatekeeper 会拦一次；在「系统设置 › 隐私与安全性」点「仍要打开」，或执行 <code>xattr -dr com.apple.quarantine /Applications/MyDouyin.app</code>。</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="windows"><span class="h-num">03 / Windows</span>Windows：10 / 11，x64 与 ARM64</h2>
+      <div class="tbl-wrap">
+        <table>
+          <caption class="sr-only">Windows 设备要求</caption>
+          <thead>
+            <tr>
+              <th scope="col">项目</th>
+              <th scope="col">要求</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><b>系统版本</b></td><td>Windows 10 / 11。</td></tr>
+            <tr><td><b>架构</b></td><td>x64（amd64，Intel / AMD 处理器）或 ARM64（骁龙等 ARM 处理器），安装程序与免安装 <code>tar.gz</code> 都有对应文件。</td></tr>
+            <tr><td><b>视频解码</b></td><td>系统自带 Media Foundation + D3D11 GPU 纹理硬解；不附带 FFmpeg，也不需要 yt-dlp、Node 或 Deno。</td></tr>
+            <tr><td><b>HEVC（红果短剧）</b></td><td>红果视频全部是 HEVC(H.265)。未装解码器时播放页有「一键安装」，从微软下载服务器取免费的 HEVC 视频扩展，不经过微软商店；第三方付费包会校验失败（<code>0xc00db3b3</code>），可点「一键修复」换免费版。</td></tr>
+            <tr><td><b>N / KN 精简版</b></td><td>需先在「设置 › 应用 › 可选功能」安装 Media Feature Pack，否则多媒体管线不可用。</td></tr>
+            <tr><td><b>HEIC 封面</b></td><td>不需要微软商店 HEIF 扩展，红果签名 HEIC 封面由内置纯 Go <code>h265/heic</code> 解码器直接解码并转存 JPEG 缓存。</td></tr>
+            <tr><td><b>首次运行</b></td><td>未做商业代码签名，SmartScreen 可能提示「Windows 已保护你的电脑」，点「更多信息 → 仍要运行」；需要校验收到的文件可比对 <code>SHA256SUMS</code>。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><b>0xc00d36b4：</b>如果 HEVC 扩展装好仍报这个错误，需要在「设置 → 更新 → 诊断信息」复制诊断，或开启 <code>MYDOUYIN_VIDEO_DIAG</code> 抓播放日志。具体步骤写在<a href="docs.html#hevc">使用教程 · 红果 HEVC 扩展与 0xc00d36b4 诊断</a>。</p>
+
+      <h2 id="linux"><span class="h-num">04 / Linux</span>Linux：x86_64 实验性适配</h2>
+      <p>Linux 分支界面由 MyGo（OpenGL）绘制，视频走系统 GStreamer（自动启用 VA-API / NVDEC 硬解），抖音 / TikTok 等内嵌登录与签名页走系统 WebKitGTK，无需 Wine / Proton，也不需要 CGo 编译依赖。发行版层面需要先装好这些运行时库：</p>
+      <div class="tbl-wrap">
+        <table>
+          <caption class="sr-only">Linux 依赖与硬件解码要求</caption>
+          <thead>
+            <tr>
+              <th scope="col">项目</th>
+              <th scope="col">要求</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><b>架构</b></td><td>x86_64（amd64）。</td></tr>
+            <tr><td><b>界面</b></td><td>GTK3。</td></tr>
+            <tr><td><b>内嵌登录页</b></td><td>WebKitGTK 4.1。</td></tr>
+            <tr><td><b>播放</b></td><td>GStreamer 及其插件：base / good / bad / ugly / libav。</td></tr>
+            <tr><td><b>硬件解码</b></td><td>启动时自动探测 GStreamer 注册的 VA-API / NVDEC 解码器（<code>vah265dec</code> / <code>vaav1dec</code> / <code>nvh265dec</code> / <code>nvav1dec</code>）。</td></tr>
+            <tr><td><b>老显卡</b></td><td>只支持 H.264 硬解的机型会自动优先请求 H.264；也可用 <code>MYDOUYIN_PREFER_H264=1</code> 强制。</td></tr>
+            <tr><td><b>实测范围</b></td><td>目前仅在 CachyOS + Wayland + AMD 780M 上实测过，其它发行版属未验证环境。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Arch Linux / CachyOS 与 Debian / Ubuntu 的依赖安装命令：</p>
+      <pre><code># Arch Linux / CachyOS
+sudo pacman -S --needed gtk3 webkit2gtk-4.1 gstreamer gst-plugins-base gst-plugins-good gst-plugins-bad gst-plugins-ugly gst-libav
+
+# Debian / Ubuntu
+sudo apt install libgtk-3-0 libwebkit2gtk-4.1-0 gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-plugins-ugly gstreamer1.0-libav</code></pre>
+
+      <h2 id="android-tv"><span class="h-num">05 / 电视</span>Android TV：5.1 起，注意架构与安装器</h2>
+      <div class="tbl-wrap">
+        <table>
+          <caption class="sr-only">Android TV 设备要求</caption>
+          <thead>
+            <tr>
+              <th scope="col">项目</th>
+              <th scope="col">要求</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><b>系统版本</b></td><td>Android 5.1 及以上。Android 5.1（API 22）的老电视装 <code>mydouyin-tv-api22-&lt;版本&gt;-&lt;架构&gt;.apk</code>，它是独立应用（包名 <code>dev.margbug.mydouyin.tv.legacy</code>），可与正式版同时安装。</td></tr>
+            <tr><td><b>架构</b></td><td><code>arm64-v8a</code> 或 <code>armeabi-v7a</code>；不确定就装 <code>universal</code>。不少电视芯片是 64 位、系统却是 32 位，装错会提示无法安装。x86 盒子暂不支持。</td></tr>
+            <tr><td><b>形态</b></td><td>8 种视频模式与番茄小说阅读器；读书进度存在电视本机，不与电脑同步。</td></tr>
+            <tr><td><b>安装方式</b></td><td>U 盘或局域网拷贝到电视安装（需允许安装未知来源应用），或电脑执行 <code>adb install</code>。</td></tr>
+            <tr><td><b>网页登录</b></td><td>API 22 老包的系统 WebView 太老，网页登录与 YouTube 可能不可用，请用扫码或「桌面伴侣」登录。</td></tr>
+            <tr><td><b>配对电脑</b></td><td>电脑版「设置 → 客厅电视」开启「客厅伴侣服务」，电视侧边栏「桌面伴侣」输入配对码（5 分钟内有效）。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><b>TCL / 雷鸟国行电视：</b>2023 年后的 Android 11 固件在系统安装器上加了一层校验，所有 <code>adb install</code> / <code>pm install</code> 会报 <code>INSTALL_FAILED_VERIFICATION_FAILURE</code>（日志出现 <code>OverseasAppConfig: Verifying begin</code>）。这与包名、签名、APK 内容无关。优先从电视界面用「电视卫士 → 应用安装」或文件管理器安装；停用过电视卫士（<code>com.tcl.guard</code>）的要先恢复。只能走 adb 时，社区实测可临时停用系统安装器，<b>装完必须立刻恢复</b>。命令见<a href="docs.html#install-tv">使用教程 · Android TV 安装</a>。</p>
+
+      <h2 id="unsupported"><span class="h-num">06 / 边界</span>不支持的设备与场景</h2>
+      <p>下面这些情况没有对应安装包或运行环境，遇到时不必反复尝试，换设备或换环境更快。</p>
+      <div class="tbl-wrap">
+        <table>
+          <caption class="sr-only">MyDouyin 不支持的设备与场景</caption>
+          <thead>
+            <tr>
+              <th scope="col">情况</th>
+              <th scope="col">说明</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><b>32 位 Windows</b></td><td>只提供 x64 与 ARM64 安装包，没有 32 位版本。</td></tr>
+            <tr><td><b>macOS 12 Monterey 及更早</b></td><td>系统 API 与解码管线不满足要求，从 macOS 13 Ventura 起才支持。</td></tr>
+            <tr><td><b>x86 安卓盒子 / 电视</b></td><td>Android TV 版只提供 arm64-v8a 与 armeabi-v7a，x86 设备暂不支持。</td></tr>
+            <tr><td><b>Android 5.1 以下的电视</b></td><td>低于 API 22 没有对应安装包。</td></tr>
+            <tr><td><b>缺少 GTK3 / WebKitGTK 4.1 / GStreamer 的 Linux</b></td><td>Linux 为实验性适配，缺依赖时无法启动播放或登录页；先装齐运行时库再试。</td></tr>
+            <tr><td><b>Windows N / KN 且未装 Media Feature Pack</b></td><td>属于「先补装再运行」：在「设置 › 应用 › 可选功能」安装 Media Feature Pack 即可。</td></tr>
+            <tr><td><b>红果短剧但无法安装 HEVC 扩展</b></td><td>红果只提供 HEVC(H.265) 视频；极端环境下装不上扩展时，这一模式无法播放，其它模式不受影响。</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="network"><span class="h-num">07 / 网络</span>网络与代理</h2>
+      <p>国内外链路是分开的：国内七个平台始终直连，海外请求才走代理，互不干扰。代理留空时会自动识别系统代理，也可手动填写。</p>
+      <div class="tbl-wrap">
+        <table>
+          <caption class="sr-only">MyDouyin 网络链路与代理行为</caption>
+          <thead>
+            <tr>
+              <th scope="col">链路</th>
+              <th scope="col">行为</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><b>国内直连</b></td><td>抖音、红果短剧、B 站、人人视频、番茄小说、聚合直播与喜马拉雅按直连链路访问，不受海外代理设置影响。</td></tr>
+            <tr><td><b>海外代理</b></td><td>由 TikTok、YouTube 与 MyTV 共用；可填 <code>http://</code> 或 <code>socks5://</code>；留空自动跟随系统代理。</td></tr>
+            <tr><td><b>系统代理自动识别</b></td><td>macOS 读取网络代理设置，Windows 读取 Internet 选项，代理开关变更 5 秒内自动跟进。</td></tr>
+            <tr><td><b>MyTV 播流</b></td><td>订阅与站点接口走代理；视频流先直连，直连失败才回退代理并记住该域名 30 分钟。</td></tr>
+            <tr><td><b>局域网 / Tailscale</b></td><td>局域网、<code>.local</code> 与 Tailscale（<code>100.64.0.0/10</code>）地址始终直连，NAS 上的网盘不受代理影响。</td></tr>
+            <tr><td><b>TMDB</b></td><td>未填海外代理时，只有 TMDB 片单与海报会跟随系统代理，不用手动填写也能通过密钥测试。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><b>用 Clash 分流的话：</b>把字节跳动相关域名整体设为直连，规则顺序为 <code>GEOSITE,tiktok,PROXY</code> → <code>GEOSITE,bytedance,DIRECT</code> → <code>GEOSITE,cn,DIRECT</code>。只直连 <code>GEOSITE,douyin</code> 会导致抖音验证码报「网络环境较差 [5014]」。</p>
+
+      <h2 id="memory"><span class="h-num">08 / 资源</span>磁盘与内存口径</h2>
+      <p>以下是仓库实测与缓存策略的口径，数字来自 <code>PERFORMANCE.md</code> 与 <code>CHANGELOG.md</code>，测试方法与版本都在仓库里。</p>
+      <div class="tbl-wrap">
+        <table>
+          <caption class="sr-only">MyDouyin 内存、磁盘与缓存占用口径</caption>
+          <thead>
+            <tr>
+              <th scope="col">指标</th>
+              <th scope="col">口径</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><b>macOS 1080p 解码内存</b></td><td>约 <b>65 MB</b>（<code>VTDecoderXPCService</code> 物理内存）。</td></tr>
+            <tr><td><b>持久媒体缓存</b></td><td><b>零写盘</b>：禁用 AVFoundation 持久媒体缓存，不向 <code>$TMPDIR/MediaCache</code> 写视频。</td></tr>
+            <tr><td><b>封面缓存</b></td><td>带自动数量上限与清理策略；12 路并发下载、4 路并发解码，按显示尺寸缩放，上传 GPU 后立即释放 CPU 像素内存。</td></tr>
+            <tr><td><b>长列表与评论</b></td><td>虚拟化按需渲染，不随滚动深度线性增长。</td></tr>
+            <tr><td><b>按需签名页</b></td><td>抖音写操作签名页约 80 MB，闲置 10 秒自动销毁；YouTube 隐藏 WebView 闲置 3 分钟自动销毁。</td></tr>
+            <tr><td><b>红果 CENC 起播探测</b></td><td>首轮 512 KiB 一次拉齐 <code>moov</code> 与开篇关键帧，不落整段文件。</td></tr>
+            <tr><td><b>MyFanqie 缓存上限</b></td><td>章节 / 目录 / 字体缓存默认 <b>100 MiB</b>，听书音频缓存默认 <b>200 MiB</b>，均可调或设为 0 关闭。</td></tr>
+            <tr><td><b>MyTV 安卓源引擎（可选）</b></td><td>安装包 macOS 约 110 MB、Windows 约 210 MB，独立进程，随应用退出；普通订阅、网盘与直播用不到。</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </article>
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<div class="wrap">
+  <div class="cta-band">
+    <h2>下载 MyDouyin v0.3.0</h2>
+    <p>确认设备在支持范围内之后，前往下载页按系统与架构选择安装包。macOS 选 <code>.dmg</code>，Windows 选 <code>setup.exe</code> 或免安装包，Linux 与 Android TV 见实验性说明。</p>
+    <div class="cta">
+      <a class="btn primary" href="go/download/">下载 MyDouyin <small>v0.3.0</small></a>
+      <a class="btn" href="docs.html">使用教程</a>
+      <a class="btn ghost" href="faq.html">常见问题</a>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<!-- ================= 页脚 ================= -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html">
+          <img src="assets/images/douyin-icon.png" alt="MyDouyin 应用图标" width="28" height="28" decoding="async">
+          <b>MyDouyin</b>
+        </a>
+        <p>用 Go 与 MyGo 构建的开源原生桌面客户端，把十个视频、直播、小说与有声书平台收进同一个窗口。</p>
+        <div class="mono">mydouyin.com.cn · Apache-2.0</div>
+      </div>
+      <div class="foot-col">
+        <h4>产品</h4>
+        <a href="index.html#modes">十种模式</a>
+        <a href="docs.html">使用教程</a>
+        <a href="devices.html">设备要求</a>
+        <a href="faq.html">常见问题</a>
+      </div>
+      <div class="foot-col">
+        <h4>支持</h4>
+        <a href="faq.html">常见问题</a>
+        <a href="docs.html">安装教程</a>
+        <a href="mailto:contact@mydouyin.com.cn">联系邮箱</a>
+</div>
+      <div class="foot-col">
+        <h4>条款</h4>
+        <a href="privacy.html">隐私政策</a>
+        <a href="terms.html">使用条款</a>
+        <a href="faq.html#data">数据存放位置</a>
+      </div>
+    </div>
+    <p class="disclaim">
+      <b>声明：</b>MyDouyin 是个人开源项目，与抖音、红果短剧、番茄小说、TikTok、字节跳动、哔哩哔哩、YouTube / Google、人人视频、虎牙直播、斗鱼直播及喜马拉雅均无任何官方关联。软件不附带、不提供任何影片、网盘、直播源、书籍或音频内容；MyTV 的全部片源来自用户自行添加的订阅与服务器，MyFanqie 仅直读免费章节、不绕过任何付费鉴权。请仅使用个人账号合理浏览，并遵守对应平台的服务条款。本站仅提供软件介绍与下载入口，不存放任何安装包文件。© <span data-year>2026</span> mydouyin.com.cn
+    </p>
+  </div>
+</footer>
+
+<div class="fab-stack">
+  <button class="fab to-top" type="button" data-to-top aria-label="回到顶部">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg>
+  </button>
+  <a class="fab fab-report" href="report.html" aria-label="投诉与版权" title="投诉与版权">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+  </a>
+</div>
+
+<script src="assets/js/site.js?v=20261210" defer></script>
+</body>
+</html>
